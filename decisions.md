@@ -47,9 +47,15 @@ evidence: current top-level `presets` is an inline array shared by all `fonts`, 
 decision: Top-level named registries (`presets`, `rules`, `themes`) plus a uniform `fonts` array only. No single-font top-level shorthand. Font entries reference top-level definitions by name.
 
 ## I1  What is the cleaned-up Preset contract?
-status: open
+status: settled
 edges: raised-by->H1
 evidence: `Preset` in core types carries `name`, `enforce`, nested `presets`, `feature`, `rules`, `theme`, `meta`, `docs`; `PresetFactory` can take options; most factories default options to `{}` while `presetBrandCasing` currently requires an options argument; each official preset is a separate package.
+decision: Minimal Preset contract: `{ name, rules, theme? }`. Every factory accepts `options = {}` and stamps any preset-level option (such as feature) onto its generated rules. `feature`/`priority` live on individual rules; nested presets and `enforce` are removed; composition and ordering are owned by config registries.
+
+## J1  Where is the boundary between public authoring API and low-level font tooling?
+status: open
+edges: raised-by->I1
+evidence: `packages-presets/unofont/src/index.ts` does `export * from '@unofont/core'` and re-exports all 17 preset packages; `packages-engine/core/src/index.ts` exports `defineConfig`, `definePreset`, `defineRule`, `resolveConfig(s)`, `buildPlan`, `createCompiler`, `createRuntimeCompiler`, shape helpers, and every internal type; docs reference both authoring config and `Compiler.extract` / `buildPlan` / `createRuntimeCompiler`.
 
 ## F1  Is an ephemeral in-memory font (no distributed compiled font file) the acceptable runtime model?
 status: settled
