@@ -77,9 +77,10 @@ evidence: `PresetInput = Preset | PresetFactory` and `resolvePreset` currently i
 decision: Explicit factory calls only. Configuration and registries hold concrete `Preset` objects (or name references per K1); bare preset factory functions are rejected by types and resolver. `resolvePreset` validates concrete objects and no longer executes functions.
 
 ## N1  Where should official preset metadata live for docs, playground and tests?
-status: open
+status: settled
 edges: raised-by->M1
 evidence: `docs/app/utils/preset-playground.ts` duplicates per-preset options/text/features; `docs/unofont.config.ts` repeats sample font configs; `docs/scripts/generate-preset-api.mjs` parses JSDoc from preset packages into generated JSON; `docs/content/guide/presets.md` documents each preset manually; there are 17 separate preset packages.
+decision: Package-owned typed demo manifests plus x18n-style docs generation. Options types, JSDoc and defaults stay in preset package source as truth; each preset package exports a small typed manifest (demo text/options, feature tabs, group/order) used by playground, sample configs and trigger tests. A docs generator reads package manifests and options declarations to produce API references, playground data, sample fonts and trigger matrix; handwritten prose stays, and CI runs generate --check.
 
 ## F1  Is an ephemeral in-memory font (no distributed compiled font file) the acceptable runtime model?
 status: settled
