@@ -35,9 +35,15 @@ evidence: Node `buildFont`, CLI and `@unofont/vite` compile static TTF/WOFF2 at 
 decision: Both, sharing one rules API and plan model. Build-time Vite/CLI compilation to static WOFF2 is the production default; browser runtime compilation is an optional mode for live playgrounds, dynamic configs or BYO licensed base fonts, with bounded memory and explicit font lifecycle cleanup.
 
 ## G1  What should the top-level config shape be in the cleaned-up API?
-status: open
+status: settled
 edges: raised-by->E1
 evidence: `defineConfig` currently accepts a single-font shorthand (`base`, `family`, `weight`, `style`) or a `fonts` array, plus top-level shared `presets`/`rules`/`theme`; `definePreset` accepts objects, factories and nested lists; `Preset` carries `name`, `rules`, `theme`, `feature`, `priority`, `presets`, `enforce`, `meta`, `docs`.
+decision: Split reusable definitions from font declarations: config defines named presets, rules and themes once, and font entries reference/compose those definitions instead of repeating long inline arrays per font.
+
+## H1  What exact schema should named definitions and font declarations use?
+status: open
+edges: raised-by->G1
+evidence: current top-level `presets` is an inline array shared by all `fonts`, while `fonts` holds per-font overrides; `docs/unofont.config.ts` repeats preset arrays inside font entries and uses no top-level presets registry; the top-level `base`/`family` shorthand conflicts with reusing `presets` as a named-definition map.
 
 ## F1  Is an ephemeral in-memory font (no distributed compiled font file) the acceptable runtime model?
 status: settled
