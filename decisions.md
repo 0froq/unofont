@@ -29,10 +29,17 @@ evidence: the current repo has no CSS utility-class generator or template scanne
 decision: No CSS utility-class layer or template scanner. The deliverable is the compiled font and the API controls its generation; utility classes and CSS on-demand detection are out of scope.
 
 ## E1  Where and when does the brief compile happen: build-time, browser runtime, or both?
-status: open
+status: settled
 edges: blocks->F1, raised-by->D1
 evidence: Node `buildFont`, CLI and `@unofont/vite` compile static TTF/WOFF2 at build/dev; the Vite plugin rebuilds when config or base font changes; `packages-engine/core/src/runtime.ts` exposes `createRuntimeCompiler` and the docs playground compiles a font in the browser with an LRU plan cache.
+decision: Both, sharing one rules API and plan model. Build-time Vite/CLI compilation to static WOFF2 is the production default; browser runtime compilation is an optional mode for live playgrounds, dynamic configs or BYO licensed base fonts, with bounded memory and explicit font lifecycle cleanup.
+
+## G1  What should the top-level config shape be in the cleaned-up API?
+status: open
+edges: raised-by->E1
+evidence: `defineConfig` currently accepts a single-font shorthand (`base`, `family`, `weight`, `style`) or a `fonts` array, plus top-level shared `presets`/`rules`/`theme`; `definePreset` accepts objects, factories and nested lists; `Preset` carries `name`, `rules`, `theme`, `feature`, `priority`, `presets`, `enforce`, `meta`, `docs`.
 
 ## F1  Is an ephemeral in-memory font (no distributed compiled font file) the acceptable runtime model?
-status: open
+status: settled
 evidence: browser text shaping requires font data in the font engine; CSS `@font-face` and the `FontFace` API consume a URL or `ArrayBuffer`; `createRuntimeCompiler().compile()` returns font bytes; arbitrary glyph changes cannot be applied to `<input>`/`<textarea>` text without a font binary; the docs config currently bundles OFL Geist (165K) and JetBrains Mono (293K); compiled TTF samples are about 158-161K, the full Unofont Docs font is 1.3M; the runtime LRU keeps up to 24 full TTF results per base font (potential 3-4M typical, 30M+ for big configs).
+decision: Both delivery models are acceptable: build-time compiled font artifacts are allowed, and runtime in-memory compilation is acceptable as an optional mode. Runtime mode expects an integrator-provided licensed base font and does not distribute a compiled font file as an artifact. Runtime memory is bounded by product constraints: production defaults to build-time, runtime is opt-in, compiles on config change only (not on typing), keeps a small plan/bounded cache rather than many full TTFs, and disposes old FontFace/Blob resources.
