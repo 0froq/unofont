@@ -41,9 +41,15 @@ evidence: `defineConfig` currently accepts a single-font shorthand (`base`, `fam
 decision: Split reusable definitions from font declarations: config defines named presets, rules and themes once, and font entries reference/compose those definitions instead of repeating long inline arrays per font.
 
 ## H1  What exact schema should named definitions and font declarations use?
-status: open
+status: settled
 edges: raised-by->G1
 evidence: current top-level `presets` is an inline array shared by all `fonts`, while `fonts` holds per-font overrides; `docs/unofont.config.ts` repeats preset arrays inside font entries and uses no top-level presets registry; the top-level `base`/`family` shorthand conflicts with reusing `presets` as a named-definition map.
+decision: Top-level named registries (`presets`, `rules`, `themes`) plus a uniform `fonts` array only. No single-font top-level shorthand. Font entries reference top-level definitions by name.
+
+## I1  What is the cleaned-up Preset contract?
+status: open
+edges: raised-by->H1
+evidence: `Preset` in core types carries `name`, `enforce`, nested `presets`, `feature`, `rules`, `theme`, `meta`, `docs`; `PresetFactory` can take options; most factories default options to `{}` while `presetBrandCasing` currently requires an options argument; each official preset is a separate package.
 
 ## F1  Is an ephemeral in-memory font (no distributed compiled font file) the acceptable runtime model?
 status: settled
