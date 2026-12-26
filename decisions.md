@@ -35,4 +35,4 @@ evidence: Node `buildFont`, CLI and `@unofont/vite` compile static TTF/WOFF2 at 
 
 ## F1  Is an ephemeral in-memory font (no distributed compiled font file) the acceptable runtime model?
 status: open
-evidence: browser text shaping requires font data in the font engine; CSS `@font-face` and the `FontFace` API consume a URL or `ArrayBuffer`; `createRuntimeCompiler().compile()` returns font bytes; arbitrary glyph changes cannot be applied to `<input>`/`<textarea>` text without a font binary; the docs config currently bundles OFL Geist and JetBrains Mono and build output emits WOFF2 files.
+evidence: browser text shaping requires font data in the font engine; CSS `@font-face` and the `FontFace` API consume a URL or `ArrayBuffer`; `createRuntimeCompiler().compile()` returns font bytes; arbitrary glyph changes cannot be applied to `<input>`/`<textarea>` text without a font binary; the docs config currently bundles OFL Geist (165K) and JetBrains Mono (293K); compiled TTF samples are about 158-161K, the full Unofont Docs font is 1.3M; the runtime LRU keeps up to 24 full TTF results per base font (potential 3-4M typical, 30M+ for big configs).
