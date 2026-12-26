@@ -1,0 +1,41 @@
+{
+  "name": "unofont-monorepo",
+  "private": true,
+  "version": "0.0.1",
+  "type": "module",
+  "description": "Composable OpenType rule compiler, think UnoCSS for OpenType",
+  "author": "froQ",
+  "license": "MIT",
+  "homepage": "https://github.com/0froq/unofont#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/0froq/unofont.git"
+  },
+  "bugs": "https://github.com/0froq/unofont/issues",
+  "packageManager": "pnpm@12.29.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build:wasm": "cargo build --manifest-path crates/unofont-core/Cargo.toml --target wasm32-unknown-unknown --release && mkdir -p packages-engine/core/wasm && cp crates/unofont-core/target/wasm32-unknown-unknown/release/unofont_core.wasm packages-engine/core/wasm/unofont_core.wasm",
+    "build": "pnpm run build:wasm && pnpm -r --filter \"./packages-*/*\" run build",
+    "test": "pnpm run build && vitest run",
+    "typecheck": "tsc --noEmit",
+    "docs": "pnpm --dir docs run dev",
+    "docs:build": "pnpm --dir docs run build",
+    "dev": "pnpm --dir docs run dev",
+    "docs:dev": "pnpm --dir docs run dev",
+    "release": "bumpp",
+    "release:notes": "node scripts/release-notes.mjs",
+    "i18n:check": "pnpm --dir docs run i18n:check"
+  },
+  "devDependencies": {
+    "@shikijs/themes": "^4.8.2",
+    "@types/node": "^24.0.0",
+    "bumpp": "^12.3.0",
+    "tsdown": "^0.16.0",
+    "typescript": "^5.9.0",
+    "vite": "^7.0.0",
+    "vitest": "^3.2.0"
+  }
+}

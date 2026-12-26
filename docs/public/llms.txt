@@ -1,0 +1,36 @@
+# unofont
+
+> unofont is a build-time OpenType rule compiler. Presets and literal rules in `unofont.config.ts` compile into GSUB, GPOS, COLR and CPAL tables and `.ttf` / `.woff2` fonts, with no runtime JavaScript.
+
+## English
+
+- [unofont](https://unofont.dev/): Build-time OpenType rule compiler.
+- [Playground](https://unofont.dev/playground): Edit rule configs and compile a font in the browser.
+- [Documentation](https://unofont.dev/docs): Quick start, configuration, rule reference and the preset catalog for unofont.
+- [Changelog](https://unofont.dev/changelog): Release history for unofont and this documentation site.
+- [Configuration](https://unofont.dev/guide/configuration): Config fields, multiple fonts, variable fonts, presets, themes and CSS interaction.
+- [Rules](https://unofont.dev/guide/rules): Word, phrase, span, prefix, alternate, number-group and ligature rules, style merging and OpenType features.
+- [Web app text](https://unofont.dev/guide/web-apps): Mentions, shortcuts, search operators, versions and numeric metrics for real product text.
+- [Capabilities](https://unofont.dev/guide/capabilities): Program roots, phrase rules, overlays, synthetic OpenType features, palettes, GPOS and extraction.
+- [Presets](https://unofont.dev/guide/presets): Official preset packages for unofont, all exported as preset* factories.
+- [Vite integration](https://unofont.dev/guide/vite): Use @unofont/vite in Vite or Nuxt projects with dev HMR and production assets.
+- [CLI](https://unofont.dev/guide/cli): Compile and watch fonts with unofont build and unofont watch.
+- [How it works](https://unofont.dev/guide/how-it-works): Planner, Rust write-fonts WASM compiler, variable font tables and WOFF2 output.
+- [MVP limits](https://unofont.dev/guide/limits): Known constraints, unsupported inputs and deferred features.
+
+## 中文
+
+- [unofont](https://unofont.dev/zh)：构建期 OpenType 规则编译器。
+- [演练场](https://unofont.dev/zh/playground)：编辑规则配置，在浏览器里编译字体。
+- [文档](https://unofont.dev/zh/docs)：unofont 的快速开始、配置、规则参考与预设目录。
+- [更新日志](https://unofont.dev/zh/changelog)：unofont 与本文档站的发布历史。
+- [配置](https://unofont.dev/zh/guide/configuration)：配置字段、多字体、可变字体、预设、主题以及与 CSS 的交互。
+- [规则](https://unofont.dev/zh/guide/rules)：word、phrase、span、prefix、alternate、number-group 和 ligature 规则，样式合并与 OpenType 特性。
+- [Web 应用文本](https://unofont.dev/zh/guide/web-apps)：面向真实产品文本的提及、快捷键、搜索操作符、版本与数字指标。
+- [能力](https://unofont.dev/zh/guide/capabilities)：程序根规则、短语规则、叠加、合成 OpenType 特性、调色板、GPOS 与提取。
+- [预设](https://unofont.dev/zh/guide/presets)：unofont 的官方预设包，全部以 preset* 工厂导出。
+- [Vite 集成](https://unofont.dev/zh/guide/vite)：在 Vite 或 Nuxt 项目中使用 @unofont/vite，获得开发 HMR 和生产资源。
+- [CLI](https://unofont.dev/zh/guide/cli)：使用 unofont build 和 unofont watch 编译并监听字体变化。
+- [工作原理](https://unofont.dev/zh/guide/how-it-works)：规划器、Rust write-fonts WASM 编译器、可变字体表和 WOFF2 输出。
+- [MVP 限制](https://unofont.dev/zh/guide/limits)：已知约束、不支持的输入以及推迟的功能。
+

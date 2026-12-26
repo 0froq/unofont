@@ -1,0 +1,29 @@
+{
+  "name": "@unofont/preset-metrics",
+  "version": "0.0.1",
+  "type": "module",
+  "description": "Metric threshold preset for unofont",
+  "license": "MIT",
+  "exports": {
+    ".": "./dist/index.mjs",
+    "./package.json": "./package.json"
+  },
+  "types": "./dist/index.d.mts",
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsdown src/index.ts --format esm --dts --clean"
+  },
+  "dependencies": {
+    "@unofont/core": "workspace:*"
+  },
+  "author": "froQ",
+  "homepage": "https://github.com/0froq/unofont#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/0froq/unofont.git",
+    "directory": "packages-presets/preset-metrics"
+  },
+  "bugs": "https://github.com/0froq/unofont/issues"
+}

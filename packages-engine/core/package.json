@@ -1,0 +1,32 @@
+{
+  "name": "@unofont/core",
+  "version": "0.0.1",
+  "type": "module",
+  "description": "Composable OpenType rule compiler core for unofont",
+  "license": "MIT",
+  "exports": {
+    ".": "./dist/index.mjs",
+    "./node": "./dist/node.mjs",
+    "./package.json": "./package.json",
+    "./wasm": "./wasm/unofont_core.wasm"
+  },
+  "types": "./dist/index.d.mts",
+  "files": [
+    "dist",
+    "wasm"
+  ],
+  "scripts": {
+    "build": "tsdown src/index.ts src/node.ts --format esm --dts --clean"
+  },
+  "dependencies": {
+    "wawoff2": "^2.0.1"
+  },
+  "author": "froQ",
+  "homepage": "https://github.com/0froq/unofont#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/0froq/unofont.git",
+    "directory": "packages-engine/core"
+  },
+  "bugs": "https://github.com/0froq/unofont/issues"
+}

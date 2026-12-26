@@ -1,0 +1,43 @@
+{
+  "name": "docs",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/generate-preset-api.mjs && node scripts/generate-site-files.mjs && nuxt dev --port 5188",
+    "build": "node scripts/generate-preset-api.mjs && node scripts/generate-site-files.mjs && nuxt generate",
+    "preview": "nuxt preview",
+    "generate:presets": "node scripts/generate-preset-api.mjs",
+    "i18n": "x18n",
+    "i18n:check": "x18n check",
+    "generate:site": "node scripts/generate-site-files.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/geist": "^5.2.8",
+    "@fontsource-variable/geist-mono": "^5.2.8",
+    "@fontsource/instrument-serif": "^5.2.8",
+    "@froq/ui": "file:../vendor/ui",
+    "@nuxt/content": "^3.17.1",
+    "@nuxtjs/i18n": "^10.8.0",
+    "@unofont/cli": "workspace:*",
+    "@unofont/config": "workspace:*",
+    "@unofont/core": "workspace:*",
+    "@unofont/preset-brand-casing": "workspace:*",
+    "@unofont/preset-cliche-underline": "workspace:*",
+    "@unofont/preset-log-colors": "workspace:*",
+    "@unofont/preset-markdown": "workspace:*",
+    "@unofont/preset-number-groups": "workspace:*",
+    "@unofont/preset-secret-guard": "workspace:*",
+    "@unofont/preset-template-vars": "workspace:*",
+    "@unofont/preset-url-focus": "workspace:*",
+    "@unofont/preset-writing-lint": "workspace:*",
+    "@unofont/vite": "workspace:*",
+    "better-sqlite3": "^13.2.0",
+    "nuxt": "^4.7.1",
+    "unofont": "workspace:*",
+    "vue": "^3.5.48"
+  },
+  "devDependencies": {
+    "@x18n/cli": "0.4.0-rc.1",
+    "vite": "^8.4.0"
+  }
+}

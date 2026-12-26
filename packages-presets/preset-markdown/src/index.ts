@@ -1,0 +1,278 @@
+import type { ColorValue, FeatureTag, Preset, PrefixRule, Rule, SpanRule, TextStyle, Theme, WordRule } from '@unofont/core'
+
+export interface PresetMarkdownOptions {
+  /** Syntax marker and delimiter color. @default 'mdMarker' */
+  markerColor?: ColorValue
+  /** Heading marker and text color. @default 'mdHeading' */
+  headingColor?: ColorValue
+  /** Weight from the base font's `wght` axis for heading lines. Static bases keep their default weight. @default 700 */
+  headingWeight?: number
+  /** Bold span interior color. @default 'mdStrong' */
+  strongColor?: ColorValue
+  /** Weight for `**bold**` and `__bold__` spans. Static bases keep their default weight. @default 700 */
+  strongWeight?: number
+  /** Inline code color. @default 'mdCode' */
+  codeColor?: ColorValue
+  /** Link text color. @default 'mdLink' */
+  linkColor?: ColorValue
+  /** Characters allowed inside inline code, strong and link spans. @default printable ASCII */
+  content?: string
+  /** Shiki/TextMate theme object, `{ light, dark }` pair, or a built-in LiG name. @default none */
+  theme?: MarkdownThemeInput
+  /** Style heading lines. @default true */
+  headings?: boolean
+  /** Style block quotes. @default true */
+  blockquote?: boolean
+  /** Style list markers. @default true */
+  lists?: boolean
+  /** Style inline code spans. @default true */
+  inlineCode?: boolean
+  /** Style emphasis spans. @default true */
+  emphasis?: boolean
+  /** Style link text. @default true */
+  links?: boolean
+  /** Style horizontal rules. @default true */
+  horizontalRule?: boolean
+  /** OpenType feature tag. @default 'calt' */
+  feature?: FeatureTag
+  priority?: number
+}
+
+const PRINTABLE_ASCII = Array.from({ length: 95 }, (_, index) => String.fromCharCode(32 + index)).join('')
+
+export interface ShikiThemeToken {
+  name?: string
+  scope?: string | string[]
+  settings?: {
+    foreground?: string
+    fontStyle?: string
+  }
+}
+
+export interface ShikiThemeLike {
+  name?: string
+  type?: string
+  colors?: Record<string, string>
+  tokenColors?: ShikiThemeToken[]
+  /** Older VS Code TextMate theme key used by LiG. */
+  settings?: ShikiThemeToken[]
+}
+
+export type BuiltinMarkdownTheme = 'lig' | 'lig-paper' | 'lig-light' | 'lig-dark' | 'lig-light-paper' | 'lig-dark-paper'
+export type MarkdownThemeInput = ShikiThemeLike | { light?: ShikiThemeLike, dark?: ShikiThemeLike } | BuiltinMarkdownTheme
+
+const LIG_LIGHT: ShikiThemeLike = {
+  name: 'LiG light',
+  type: 'light',
+  settings: [
+    { scope: ['punctuation', 'meta.brace', 'delimiter'], settings: { foreground: '#a4a4a4' } },
+    { scope: ['markup.heading', 'markup.heading entity.name'], settings: { foreground: '#2e2e2e', fontStyle: 'bold' } },
+    { scope: ['markup.bold', 'markup.strong'], settings: { foreground: '#2e2e2e', fontStyle: 'bold' } },
+    { scope: ['markup.raw'], settings: { foreground: '#5d5d5d' } },
+    { scope: ['markup.underline.link', 'string.other.link'], settings: { foreground: '#6875d8', fontStyle: 'underline' } },
+  ],
+}
+const LIG_DARK: ShikiThemeLike = {
+  name: 'LiG dark',
+  type: 'dark',
+  settings: [
+    { scope: ['punctuation', 'meta.brace', 'delimiter'], settings: { foreground: '#6f6f6f' } },
+    { scope: ['markup.heading', 'markup.heading entity.name'], settings: { foreground: '#f2f2f2', fontStyle: 'bold' } },
+    { scope: ['markup.bold', 'markup.strong'], settings: { foreground: '#f2f2f2', fontStyle: 'bold' } },
+    { scope: ['markup.raw'], settings: { foreground: '#b7b7b7' } },
+    { scope: ['markup.underline.link', 'string.other.link'], settings: { foreground: '#95a4f6', fontStyle: 'underline' } },
+  ],
+}
+const LIG_LIGHT_PAPER: ShikiThemeLike = {
+  name: 'LiG light paper',
+  type: 'light',
+  settings: [
+    { scope: ['punctuation', 'meta.brace', 'delimiter'], settings: { foreground: '#a6a49f' } },
+    { scope: ['markup.heading', 'markup.heading entity.name'], settings: { foreground: '#2f2e2a', fontStyle: 'bold' } },
+    { scope: ['markup.bold', 'markup.strong'], settings: { foreground: '#2f2e2a', fontStyle: 'bold' } },
+    { scope: ['markup.raw'], settings: { foreground: '#5f5d59' } },
+    { scope: ['markup.underline.link', 'string.other.link'], settings: { foreground: '#6875d8', fontStyle: 'underline' } },
+  ],
+}
+const LIG_DARK_PAPER: ShikiThemeLike = {
+  name: 'LiG dark paper',
+  type: 'dark',
+  settings: [
+    { scope: ['punctuation', 'meta.brace', 'delimiter'], settings: { foreground: '#706f69' } },
+    { scope: ['markup.heading', 'markup.heading entity.name'], settings: { foreground: '#f4f2ec', fontStyle: 'bold' } },
+    { scope: ['markup.bold', 'markup.strong'], settings: { foreground: '#f4f2ec', fontStyle: 'bold' } },
+    { scope: ['markup.raw'], settings: { foreground: '#b9b7b2' } },
+    { scope: ['markup.underline.link', 'string.other.link'], settings: { foreground: '#95a4f6', fontStyle: 'underline' } },
+  ],
+}
+// Built-in LiG theme family (MIT, https://github.com/0froq/lig), only the Markdown scopes used here.
+const BUILTIN_THEMES: Record<BuiltinMarkdownTheme, ShikiThemeLike | { light: ShikiThemeLike, dark: ShikiThemeLike }> = {
+  'lig': { light: LIG_LIGHT, dark: LIG_DARK },
+  'lig-paper': { light: LIG_LIGHT_PAPER, dark: LIG_DARK_PAPER },
+  'lig-light': LIG_LIGHT,
+  'lig-dark': LIG_DARK,
+  'lig-light-paper': LIG_LIGHT_PAPER,
+  'lig-dark-paper': LIG_DARK_PAPER,
+}
+
+const DEFAULT_MARKDOWN_COLORS = {
+  mdMarker: { light: '#77767a', dark: '#a1a1aa' },
+  mdHeading: { light: '#c2410c', dark: '#ff9a5c' },
+  mdStrong: { light: '#be123c', dark: '#ff7b93' },
+  mdCode: { light: '#b45309', dark: '#fbbf24' },
+  mdLink: { light: '#1d4ed8', dark: '#7cb4ff' },
+} as const
+
+const ROLE_SCOPES = {
+  mdMarker: [
+    'punctuation.definition.heading.markdown',
+    'punctuation.definition.heading',
+    'punctuation.definition.quote.begin.markdown',
+    'punctuation.definition.list.begin.markdown',
+    'punctuation.definition.list',
+    'punctuation.definition',
+    'punctuation',
+  ],
+  mdHeading: ['markup.heading.markdown', 'markup.heading', 'entity.name.section.markdown'],
+  mdStrong: ['markup.strong.markdown', 'markup.strong', 'markup.bold.markdown', 'markup.bold'],
+  mdCode: ['markup.inline.raw.string.markdown', 'markup.inline.raw.markdown', 'markup.inline.raw', 'markup.raw.inline', 'markup.raw'],
+  mdLink: ['markup.underline.link.markdown', 'markup.underline.link', 'string.other.link.title.markdown', 'string.other.link.title', 'markup.link'],
+} as const
+
+type MarkdownRole = keyof typeof ROLE_SCOPES
+
+function isShikiTheme(value: unknown): value is ShikiThemeLike {
+  return !!value && typeof value === 'object' && (
+    'tokenColors' in value || 'settings' in value || 'colors' in value || 'type' in value || 'name' in value
+  )
+}
+
+function validHex(value: unknown): string | undefined {
+  if (typeof value !== 'string') return undefined
+  return /^#(?:[0-9a-f]{3,4}|[0-9a-f]{6}|[0-9a-f]{8})$/i.test(value.trim()) ? value.trim() : undefined
+}
+
+function resolveThemeScope(theme: ShikiThemeLike | undefined, role: MarkdownRole): string | undefined {
+  const entries = [...(theme?.tokenColors ?? []), ...(theme?.settings ?? [])]
+  if (!entries.length) return undefined
+  const scopes = ROLE_SCOPES[role]
+  let bestScore = -1
+  let bestColor: string | undefined
+  for (const entry of entries) {
+    const foreground = validHex(entry.settings?.foreground)
+    if (!foreground) continue
+    const rawScopes = Array.isArray(entry.scope) ? entry.scope : entry.scope ? [entry.scope] : []
+    for (const rawScope of rawScopes) {
+      for (const selectorRaw of rawScope.split(',')) {
+        const selector = selectorRaw.trim()
+        if (!selector || selector.startsWith('-') || selector.includes(' - ')) continue
+        const parts = selector.split(/\s+/)
+        const leaf = parts[parts.length - 1]
+        for (const scope of scopes) {
+          if (scope !== leaf && !scope.startsWith(`${leaf}.`)) continue
+          const score = leaf.split('.').length * 10 + parts.length
+          if (score >= bestScore) {
+            bestScore = score
+            bestColor = foreground
+          }
+        }
+      }
+    }
+  }
+  return bestColor
+}
+
+function deriveMarkdownThemeColors(input: MarkdownThemeInput | undefined): Partial<Record<MarkdownRole, { light: string, dark: string }>> {
+  if (!input) return {}
+  const resolved = typeof input === 'string' ? BUILTIN_THEMES[input] : input
+  if (!resolved) throw new Error(`unknown built-in Markdown theme "${String(input)}"`)
+  const pair = isShikiTheme(resolved) ? { light: resolved, dark: resolved } : resolved
+  const lightTheme = pair.light
+  const darkTheme = pair.dark ?? pair.light
+  const out: Partial<Record<MarkdownRole, { light: string, dark: string }>> = {}
+  for (const role of Object.keys(ROLE_SCOPES) as MarkdownRole[]) {
+    const light = resolveThemeScope(lightTheme, role) ?? DEFAULT_MARKDOWN_COLORS[role].light
+    const dark = resolveThemeScope(darkTheme, role) ?? DEFAULT_MARKDOWN_COLORS[role].dark
+    if (lightTheme || darkTheme) out[role] = { light, dark }
+  }
+  return out
+}
+
+export function presetMarkdown(options: PresetMarkdownOptions = {}): Preset {
+  const marker = options.markerColor ?? 'mdMarker'
+  const heading = options.headingColor ?? 'mdHeading'
+  const strong = options.strongColor ?? 'mdStrong'
+  const headingWeight = options.headingWeight ?? 700
+  const strongWeight = options.strongWeight ?? 700
+  const code = options.codeColor ?? 'mdCode'
+  const link = options.linkColor ?? 'mdLink'
+  const priority = options.priority
+  const content = options.content ?? PRINTABLE_ASCII
+  const theme: Theme = {
+    colors: {
+      ...DEFAULT_MARKDOWN_COLORS,
+      ...deriveMarkdownThemeColors(options.theme),
+    },
+  }
+  const dim: TextStyle = { color: marker }
+  const rules: Rule[] = []
+  const line = (pattern: string, style: TextStyle = dim): WordRule => ({
+    type: 'word', pattern, style, lineStart: true, priority, name: `markdown:${pattern}`,
+  })
+  const plain = (pattern: string, style: TextStyle = dim): WordRule => ({
+    type: 'word', pattern, style, priority, name: `markdown:${pattern}`,
+  })
+  if (options.headings !== false) {
+    for (const h of ['# ', '## ', '### ', '#### ', '##### ', '###### ']) {
+      const rule: PrefixRule = {
+        type: 'prefix',
+        prefix: h,
+        tail: PRINTABLE_ASCII,
+        lineStart: true,
+        style: { color: heading, weight: headingWeight },
+        prefixStyle: { color: heading },
+        priority,
+        name: `markdown:${h}heading`,
+      }
+      rules.push(rule)
+    }
+  }
+  if (options.blockquote !== false) rules.push(line('> '))
+  if (options.lists !== false) {
+    rules.push(line('- '), line('* '), line('+ '))
+  }
+  if (options.horizontalRule !== false) rules.push(line('---'))
+  if (options.inlineCode !== false) {
+    const span: SpanRule = {
+      type: 'span', start: '`', end: '`', style: { color: code }, delimiterStyle: dim, content, priority, name: 'markdown:`code`',
+    }
+    rules.push(span)
+  }
+  if (options.emphasis !== false) {
+    for (const delimiter of ['**', '__']) {
+      const span: SpanRule = {
+        type: 'span',
+        start: delimiter,
+        end: delimiter,
+        style: { color: strong, weight: strongWeight },
+        delimiterStyle: dim,
+        content,
+        priority,
+        name: `markdown:${delimiter}strong`,
+      }
+      rules.push(span)
+    }
+    rules.push(plain('~~'))
+  }
+  if (options.links !== false) {
+    // [text](url): dim the brackets, color the text between [ and ](
+    const text: SpanRule = {
+      type: 'span', start: '[', end: ']', style: { color: link }, delimiterStyle: dim, content, priority, name: 'markdown:[text]',
+    }
+    rules.push(text)
+    rules.push(plain(']('))
+  }
+  return { name: 'markdown', feature: options.feature, theme, rules }
+}
+
+export default presetMarkdown

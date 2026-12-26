@@ -1,0 +1,46 @@
+{
+  "name": "unofont",
+  "version": "0.0.1",
+  "type": "module",
+  "description": "Composable OpenType rule engine, think UnoCSS for OpenType",
+  "license": "MIT",
+  "exports": {
+    ".": "./dist/index.mjs",
+    "./package.json": "./package.json"
+  },
+  "types": "./dist/index.d.mts",
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsdown src/index.ts --format esm --dts --clean"
+  },
+  "dependencies": {
+    "@unofont/core": "workspace:*",
+    "@unofont/preset-brand-casing": "workspace:*",
+    "@unofont/preset-cliche-underline": "workspace:*",
+    "@unofont/preset-figures": "workspace:*",
+    "@unofont/preset-hex": "workspace:*",
+    "@unofont/preset-log-colors": "workspace:*",
+    "@unofont/preset-markdown": "workspace:*",
+    "@unofont/preset-mentions": "workspace:*",
+    "@unofont/preset-metrics": "workspace:*",
+    "@unofont/preset-number-groups": "workspace:*",
+    "@unofont/preset-search-operators": "workspace:*",
+    "@unofont/preset-secret-guard": "workspace:*",
+    "@unofont/preset-shortcuts": "workspace:*",
+    "@unofont/preset-template-vars": "workspace:*",
+    "@unofont/preset-typo-fix": "workspace:*",
+    "@unofont/preset-url-focus": "workspace:*",
+    "@unofont/preset-versions": "workspace:*",
+    "@unofont/preset-writing-lint": "workspace:*"
+  },
+  "author": "froQ",
+  "homepage": "https://github.com/0froq/unofont#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/0froq/unofont.git",
+    "directory": "packages-presets/unofont"
+  },
+  "bugs": "https://github.com/0froq/unofont/issues"
+}

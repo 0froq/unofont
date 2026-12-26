@@ -1,0 +1,235 @@
+{
+  "common": {
+    "copy": "copy",
+    "copied": "copied",
+    "copyFailed": "copy failed"
+  },
+  "site": {
+    "badge": "OpenType rules",
+    "primaryNav": "Primary",
+    "theme": "Color theme",
+    "light": "light",
+    "dark": "dark",
+    "language": "Language",
+    "english": "English",
+    "chinese": "中文",
+    "footerTagline": "unofont · composable OpenType rules",
+    "footerBuilt": "Built with {'@'}froq/ui · {year}",
+    "externalNav": "Project links",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "mobileNav": "Mobile navigation",
+    "ogImageAlt": "unofont — the font is the runtime"
+  },
+  "nav": {
+    "docs": "Docs",
+    "presets": "Presets",
+    "playground": "Playground",
+    "sections": {
+      "start": "Start",
+      "guide": "Guide"
+    },
+    "items": {
+      "docsOverview": "Docs overview",
+      "playground": "Playground",
+      "changelog": "Changelog"
+    }
+  },
+  "docs": {
+    "sidebarTitle": "Documentation",
+    "overview": "Overview",
+    "previous": "Previous",
+    "next": "Next",
+    "pager": "Docs pages",
+    "onThisPage": "On this page",
+    "pageNotFound": "Page not found",
+    "editOnGitHub": "Edit on GitHub"
+  },
+  "search": {
+    "label": "Search",
+    "placeholder": "Search docs... try path:guide",
+    "aria": "Search docs",
+    "searching": "Searching...",
+    "noMatches": "No matches for {query}"
+  },
+  "landing": {
+    "seo": {
+      "title": "unofont — A rule compiler for fonts",
+      "description": "Compile state machines, annotations, synthetic OpenType features, GPOS and palettes into a font. Plain text stays plain, the font does the work."
+    },
+    "hero": {
+      "badge": "OpenType rule compiler",
+      "sub": "unocss for fonts",
+      "titleBefore": "The font is the ",
+      "titleAccent": "runtime",
+      "titleAfter": ".",
+      "ledeBefore": "unofont compiles a config into real GSUB, GPOS, COLR and CPAL tables. State machines, glyph synthesis, inline annotations and palettes ship in one ",
+      "ledeAfter": ", with zero runtime JavaScript.",
+      "openPlayground": "Open the playground",
+      "readDocs": "Read the documentation →",
+      "installLabel": "install",
+      "counterBadge": "State machine · live",
+      "counterHint": "type # to count",
+      "counterAria": "State machine counter",
+      "counterCaptionBefore": "Ten chained GSUB subtable states turn each ",
+      "counterCaptionAfter": " into the next digit. Copying the field still yields the hashes you typed.",
+      "installUnpublished": "Not yet published to npm.",
+      "installNote": "Clone the repository and build from source for now.",
+      "sourceLink": "Source on GitHub →"
+    },
+    "showcase": {
+      "badge": "Beyond colors and decoration",
+      "title": "One font file, several kinds of behavior.",
+      "phraseBadge": "Phrase rules",
+      "phraseHint": "partial-word styling",
+      "phraseTitle": "Pronunciation hints",
+      "phraseAria": "Pronunciation hint sample",
+      "phraseCaption": "Per-range styles fade silent letters inside a word. The text itself never changes.",
+      "alternateBadge": "Alternate rules",
+      "alternateHint": "synthesized from outlines",
+      "alternateTitle": "Synthetic OpenType features",
+      "alternateOldstyle": "Oldstyle",
+      "alternateSuperscript": "Superscript",
+      "alternateSubscript": "Subscript",
+      "alternateCaptionBefore": "Geist has no oldstyle, superscript or subscript figures. unofont transforms its digits and exposes standard ",
+      "alternateCaptionSep": ", ",
+      "alternateCaptionAnd": " and ",
+      "alternateCaptionAfter": ".",
+      "paletteBadge": "Multi-palette",
+      "paletteHint": "one font · four themes",
+      "paletteTitle": "Palettes without extra files",
+      "palettePaper": "Paper",
+      "paletteInk": "Ink",
+      "paletteNeon": "Neon",
+      "paletteSolar": "Solar",
+      "paletteCaptionBefore": "CPAL v1 ships all four palettes. CSS ",
+      "paletteCaptionAfter": " switches colors with no second font request.",
+      "emojiBadge": "Native emoji",
+      "emojiHint": "platform emoji font",
+      "emojiTitle": "Emoji flags above country names",
+      "emojiAria": "Native emoji flags above country names",
+      "emojiCaption": "Native emoji flags sit above the country names using the platform emoji font. unofont only shapes the glyphs in its own font.",
+      "emojiFrance": "France",
+      "emojiJapan": "Japan",
+      "emojiFinland": "Finland",
+      "emojiGermany": "Germany"
+    },
+    "features": {
+      "badge": "Why unofont",
+      "title": "Rules compile down to OpenType tables.",
+      "stateTitle": "Fonts that run state machines",
+      "stateBody": "Program rules emit ordered GSUB lookups. Contextual chains can advance a counter, track a DFA, validate patterns or drive a tiny game while the text value stays plain.",
+      "featuresTitle": "Any font gains OpenType features",
+      "featuresBody": "Transform outlines into oldstyle figures, superscripts, subscripts, small caps and alternates. Features the base font never shipped appear under standard tags like onum, sups and smcp.",
+      "annotateTitle": "Annotations, layers and positioning",
+      "annotateBody": "COLR contour overlays, colored layers, GPOS placement, alpha colors and multiple CPAL palettes work together inside ordinary textareas, inputs and reading views."
+    },
+    "usage": {
+      "badge": "Real app text",
+      "title": "Plain text stays plain.",
+      "github": "GitHub comment",
+      "release": "Release note",
+      "log": "Server log"
+    },
+    "config": {
+      "badge": "Declarative config",
+      "title": "Composable by default.",
+      "body": "Phrase, alternate, overlay, program and positioning rules share one pipeline. Stack presets, add literal rules, synthesize glyphs and write programs against any base font. The output is still a normal font and CSS.",
+      "guideLink": "Read the configuration guide →"
+    },
+    "closing": {
+      "badge": "Try it in your browser",
+      "title": "Edit rules, compile a font, type.",
+      "body": "The playground compiles presets, phrase styles, overlays and state machines through the same Rust WASM core, with a runtime compilation cache.",
+      "browse": "Browse capabilities →"
+    }
+  },
+  "playground": {
+    "seo": {
+      "title": "Playground — unofont",
+      "description": "Edit a rule config and compile a fresh font in your browser with the shared Rust WASM core."
+    },
+    "badge": "Live playground",
+    "sub": "Rust WASM core · runtime cache",
+    "title": "Edit rules, compile a font, type.",
+    "lede": "Pick a capability, edit its JSON options and preview text. The same compiler that builds production fonts rebuilds this font in the browser. Options edits recompile; preview text updates immediately. Identical plans hit the runtime LRU cache.",
+    "tabsAria": "Playground examples",
+    "reset": "Reset",
+    "status": {
+      "compiling": "compiling…",
+      "compiled": "compiled · {count} rules · {ms} ms",
+      "cached": " · cached",
+      "error": "compile error",
+      "ready": "ready"
+    },
+    "optionsLabel": "Options (JSON)",
+    "optionsAria": "Playground options JSON",
+    "previewLabel": "Preview text",
+    "previewAria": "Playground preview text",
+    "editNote": "Editing options compiles a new font in the browser.",
+    "noteCounter": "Type more # in the preview to advance the state machine.",
+    "noteText": "Preview text changes need no recompile.",
+    "previewNoteBefore": "The preview font is generated in memory as an ",
+    "previewNoteAfter": ". The field value stays the characters you typed.",
+    "recipes": {
+      "counter": {
+        "label": "State machine",
+        "title": "A counter written as GSUB states",
+        "description": "One chained lookup advances a ten-state cycle while each # is typed. The text value remains hashes."
+      },
+      "pronunciation": {
+        "label": "Phrase styles",
+        "title": "Silent letters fade inside a word",
+        "description": "Phrase rules match a whole word and style only selected character ranges. Add boundaryEdges to match at field edges."
+      },
+      "figures": {
+        "label": "Synthetic features",
+        "title": "OpenType figures from an arbitrary font",
+        "description": "Outline transforms create oldstyle, superscript and subscript digits, exposed under standard OpenType feature tags."
+      },
+      "palettes": {
+        "label": "Palettes",
+        "title": "One font, multiple CPAL themes",
+        "description": "Custom CPAL palettes are picked by CSS font-palette. The active palette here switches without recompiling another font."
+      }
+    },
+    "download": "Download .ttf",
+    "copyConfig": "Copy config",
+    "extraRulesLabel": "Extra rules (JSON)",
+    "extraRulesAria": "Extra rules JSON",
+    "inspectorTitle": "Inspector",
+    "inspectorFeature": "Feature",
+    "inspectorLookup": "Lookups",
+    "inspectorLookups": "Lookups ({count})",
+    "inspectorSubtables": "subtables: {count}",
+    "inspectorType": "Type",
+    "inspectorEmpty": "No rules emitted.",
+    "inspectorGlyph": "Glyph",
+    "inspectorLayers": "Layers",
+    "inspectorForeground": "foreground",
+    "inspectorPalette": "Palette {index}"
+  },
+  "presetPlayground": {
+    "caption": "Live playground · {preset}",
+    "buildTime": "build-time specimen",
+    "featureAria": "OpenType feature",
+    "optionsAria": "Preset options JSON",
+    "previewAria": "Preset preview text",
+    "noteBefore": "Passed to ",
+    "noteAfter": "Editing options recompiles this preset in your browser with the shared Rust WASM core; preview text needs no recompile.",
+    "inspect": "Inspect output"
+  },
+  "presetApi": {
+    "option": "Option",
+    "type": "Type",
+    "default": "Default",
+    "description": "Description"
+  },
+  "liveRuleDemo": {
+    "caption": "Live rule",
+    "ruleLabel": "Rule (JSON)",
+    "ruleAria": "Rule JSON",
+    "previewLabel": "Preview text",
+    "previewAria": "Rule preview text"
+  }
+}

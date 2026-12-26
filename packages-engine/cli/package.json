@@ -1,0 +1,37 @@
+{
+  "name": "@unofont/cli",
+  "version": "0.0.1",
+  "type": "module",
+  "description": "CLI for unofont",
+  "license": "MIT",
+  "bin": {
+    "unofont": "./dist/index.mjs"
+  },
+  "exports": {
+    ".": "./dist/index.mjs",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsdown src/index.ts --format esm --clean"
+  },
+  "dependencies": {
+    "@unofont/config": "workspace:*",
+    "@unofont/core": "workspace:*",
+    "cac": "^6.4.0",
+    "chokidar": "^4.0.0",
+    "colorette": "^2.0.20",
+    "consola": "^3.4.0",
+    "pathe": "^2.0.3"
+  },
+  "author": "froQ",
+  "homepage": "https://github.com/0froq/unofont#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/0froq/unofont.git",
+    "directory": "packages-engine/cli"
+  },
+  "bugs": "https://github.com/0froq/unofont/issues"
+}

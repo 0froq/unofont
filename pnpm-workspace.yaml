@@ -1,0 +1,16 @@
+packages:
+  - packages-engine/*
+  - packages-integrations/*
+  - packages-presets/*
+  - docs
+
+allowBuilds:
+  esbuild: true
+
+minimumReleaseAgeExclude:
+  - '@nuxt/content@3.17.1'
+  - '@x18n/builtins@0.4.0-rc.1'
+  - '@x18n/cli@0.4.0-rc.1'
+  - '@x18n/core@0.4.0-rc.1'
+  - '@x18n/node@0.4.0-rc.1'
+  - '@x18n/ui@0.4.0-rc.1'

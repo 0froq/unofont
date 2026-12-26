@@ -1,0 +1,102 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "strict": true,
+    "skipLibCheck": true,
+    "esModuleInterop": true,
+    "resolveJsonModule": true,
+    "types": [
+      "node"
+    ],
+    "noEmit": true,
+    "baseUrl": ".",
+    "paths": {
+      "@unofont/core": [
+        "packages-engine/core/src/index.ts"
+      ],
+      "@unofont/core/node": [
+        "packages-engine/core/src/node.ts"
+      ],
+      "@unofont/config": [
+        "packages-engine/config/src/index.ts"
+      ],
+      "@unofont/cli": [
+        "packages-engine/cli/src/index.ts"
+      ],
+      "@unofont/vite": [
+        "packages-integrations/vite/src/index.ts"
+      ],
+      "@unofont/preset-number-groups": [
+        "packages-presets/preset-number-groups/src/index.ts"
+      ],
+      "@unofont/preset-template-vars": [
+        "packages-presets/preset-template-vars/src/index.ts"
+      ],
+      "@unofont/preset-writing-lint": [
+        "packages-presets/preset-writing-lint/src/index.ts"
+      ],
+      "@unofont/preset-log-colors": [
+        "packages-presets/preset-log-colors/src/index.ts"
+      ],
+      "@unofont/preset-secret-guard": [
+        "packages-presets/preset-secret-guard/src/index.ts"
+      ],
+      "@unofont/preset-markdown": [
+        "packages-presets/preset-markdown/src/index.ts"
+      ],
+      "@unofont/preset-cliche-underline": [
+        "packages-presets/preset-cliche-underline/src/index.ts"
+      ],
+      "unofont": [
+        "packages-presets/unofont/src/index.ts"
+      ],
+      "@unofont/preset-brand-casing": [
+        "packages-presets/preset-brand-casing/src/index.ts"
+      ],
+      "@unofont/preset-url-focus": [
+        "packages-presets/preset-url-focus/src/index.ts"
+      ],
+      "@unofont/preset-typo-fix": [
+        "packages-presets/preset-typo-fix/src/index.ts"
+      ],
+      "@unofont/preset-mentions": [
+        "packages-presets/preset-mentions/src/index.ts"
+      ],
+      "@unofont/preset-shortcuts": [
+        "packages-presets/preset-shortcuts/src/index.ts"
+      ],
+      "@unofont/preset-search-operators": [
+        "packages-presets/preset-search-operators/src/index.ts"
+      ],
+      "@unofont/preset-versions": [
+        "packages-presets/preset-versions/src/index.ts"
+      ],
+      "@unofont/preset-metrics": [
+        "packages-presets/preset-metrics/src/index.ts"
+      ],
+      "@unofont/preset-hex": [
+        "packages-presets/preset-hex/src/index.ts"
+      ],
+      "@unofont/preset-figures": [
+        "packages-presets/preset-figures/src/index.ts"
+      ]
+    }
+  },
+  "include": [
+    "packages-*/*/src/**/*.ts",
+    "docs/**/*.ts",
+    "test/**/*.ts"
+  ],
+  "exclude": [
+    "node_modules",
+    "**/dist",
+    ".nuxt",
+    ".output",
+    ".data",
+    "docs/.nuxt",
+    "docs/.output",
+    "docs/.data"
+  ]
+}

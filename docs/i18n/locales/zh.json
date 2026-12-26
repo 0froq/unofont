@@ -1,0 +1,235 @@
+{
+  "common": {
+    "copy": "复制",
+    "copied": "已复制",
+    "copyFailed": "复制失败"
+  },
+  "site": {
+    "badge": "OpenType 规则",
+    "primaryNav": "主导航",
+    "theme": "颜色主题",
+    "light": "浅色",
+    "dark": "深色",
+    "language": "语言",
+    "english": "English",
+    "chinese": "中文",
+    "footerTagline": "unofont · 可组合的 OpenType 规则",
+    "footerBuilt": "使用 {'@'}froq/ui 构建 · {year}",
+    "externalNav": "项目链接",
+    "openMenu": "打开菜单",
+    "closeMenu": "关闭菜单",
+    "mobileNav": "移动端导航",
+    "ogImageAlt": "unofont — 字体就是运行时"
+  },
+  "nav": {
+    "docs": "文档",
+    "presets": "预设",
+    "playground": "演练场",
+    "sections": {
+      "start": "开始",
+      "guide": "指南"
+    },
+    "items": {
+      "docsOverview": "文档概览",
+      "playground": "演练场",
+      "changelog": "更新日志"
+    }
+  },
+  "docs": {
+    "sidebarTitle": "文档",
+    "overview": "概览",
+    "previous": "上一篇",
+    "next": "下一篇",
+    "pager": "文档翻页",
+    "onThisPage": "本页内容",
+    "pageNotFound": "页面不存在",
+    "editOnGitHub": "在 GitHub 上编辑"
+  },
+  "search": {
+    "label": "搜索",
+    "placeholder": "搜索文档…试试 path:guide",
+    "aria": "搜索文档",
+    "searching": "搜索中…",
+    "noMatches": "没有与 {query} 匹配的结果"
+  },
+  "landing": {
+    "seo": {
+      "title": "unofont — 字体规则编译器",
+      "description": "把状态机、标注、合成 OpenType 特性、GPOS 和调色板编译进字体。纯文本保持纯文本，字体完成其余工作。"
+    },
+    "hero": {
+      "badge": "OpenType 规则编译器",
+      "sub": "unocss for fonts",
+      "titleBefore": "字体就是",
+      "titleAccent": "运行时",
+      "titleAfter": "。",
+      "ledeBefore": "unofont 把配置编译成真正的 GSUB、GPOS、COLR 和 CPAL 表。状态机、字形合成、行内标注与调色板都打包进一个 ",
+      "ledeAfter": " 文件，运行时零 JavaScript。",
+      "openPlayground": "打开演练场",
+      "readDocs": "阅读文档 →",
+      "installLabel": "安装",
+      "counterBadge": "状态机 · 实时",
+      "counterHint": "输入 # 开始计数",
+      "counterAria": "状态机计数器",
+      "counterCaptionBefore": "十个串联的 GSUB 子表状态会把每个 ",
+      "counterCaptionAfter": " 变成下一个数字。复制输入框里的内容仍然是输入的井号。",
+      "installUnpublished": "尚未发布到 npm。",
+      "installNote": "目前请克隆仓库并从源码构建。",
+      "sourceLink": "GitHub 源码 →"
+    },
+    "showcase": {
+      "badge": "不止于颜色与装饰",
+      "title": "一个字体文件，多种行为。",
+      "phraseBadge": "短语规则",
+      "phraseHint": "词内局部样式",
+      "phraseTitle": "发音提示",
+      "phraseAria": "发音提示示例",
+      "phraseCaption": "按字符区间设置的样式会让单词中的不发音字母淡出，文本本身不会改变。",
+      "alternateBadge": "替换规则",
+      "alternateHint": "由轮廓合成",
+      "alternateTitle": "合成 OpenType 特性",
+      "alternateOldstyle": "旧式数字",
+      "alternateSuperscript": "上标",
+      "alternateSubscript": "下标",
+      "alternateCaptionBefore": "Geist 没有旧式、上标或下标数字。unofont 会变换它的数字，并暴露标准的 ",
+      "alternateCaptionSep": "、",
+      "alternateCaptionAnd": "和",
+      "alternateCaptionAfter": "。",
+      "paletteBadge": "多调色板",
+      "paletteHint": "一个字体 · 四套主题",
+      "paletteTitle": "无需额外文件的调色板",
+      "palettePaper": "纸白",
+      "paletteInk": "墨黑",
+      "paletteNeon": "霓虹",
+      "paletteSolar": "日光",
+      "paletteCaptionBefore": "CPAL v1 内置全部四套调色板。CSS ",
+      "paletteCaptionAfter": " 可以切换颜色，不需要请求第二个字体。",
+      "emojiBadge": "原生 emoji",
+      "emojiHint": "系统 emoji 字体",
+      "emojiTitle": "国名上方直接用 Emoji 国旗",
+      "emojiAria": "国名上方的原生 Emoji 国旗",
+      "emojiCaption": "原生 Emoji 国旗悬浮在国名上方，由系统 emoji 字体绘制。unofont 只处理自己字体中的字形。",
+      "emojiFrance": "法国",
+      "emojiJapan": "日本",
+      "emojiFinland": "芬兰",
+      "emojiGermany": "德国"
+    },
+    "features": {
+      "badge": "为什么用 unofont",
+      "title": "规则最终编译成 OpenType 表。",
+      "stateTitle": "会跑状态机的字体",
+      "stateBody": "程序规则会生成有序的 GSUB lookup。上下文链可以推进计数器、追踪 DFA、校验模式，甚至驱动一个小游戏，而文本值始终保持原样。",
+      "featuresTitle": "任意字体都能获得 OpenType 特性",
+      "featuresBody": "把轮廓变换成旧式数字、上标、下标、小型大写字母和替换字形。基础字体从未提供的特性会以 onum、sups、smcp 等标准标签出现。",
+      "annotateTitle": "标注、图层与定位",
+      "annotateBody": "COLR 轮廓叠加、彩色图层、GPOS 定位、透明色和多套 CPAL 调色板，可以在普通 textarea、输入框和阅读视图里协同工作。"
+    },
+    "usage": {
+      "badge": "真实应用文本",
+      "title": "纯文本保持纯文本。",
+      "github": "GitHub 评论",
+      "release": "发布说明",
+      "log": "服务器日志"
+    },
+    "config": {
+      "badge": "声明式配置",
+      "title": "默认即可组合。",
+      "body": "短语、替换、叠加、程序和定位规则共用同一条管线。可以叠加预设、添加字面规则、合成字形，并针对任意基础字体编写程序。输出仍然是普通的字体和 CSS。",
+      "guideLink": "阅读配置指南 →"
+    },
+    "closing": {
+      "badge": "在浏览器里试一试",
+      "title": "编辑规则，编译字体，然后输入。",
+      "body": "演练场通过同一个 Rust WASM 核心编译预设、短语样式、叠加和状态机，并带有运行时编译缓存。",
+      "browse": "浏览能力 →"
+    }
+  },
+  "playground": {
+    "seo": {
+      "title": "演练场 — unofont",
+      "description": "编辑规则配置，在浏览器里用共享的 Rust WASM 核心编译一个新字体。"
+    },
+    "badge": "实时演练场",
+    "sub": "Rust WASM 核心 · 运行时缓存",
+    "title": "编辑规则，编译字体，然后输入。",
+    "lede": "选择一个能力，编辑它的 JSON 选项和预览文本。构建生产字体的同一个编译器会在浏览器里重新构建这个字体。修改选项会重新编译；修改预览文本立即生效。相同的计划会命中运行时 LRU 缓存。",
+    "tabsAria": "演练场示例",
+    "reset": "重置",
+    "status": {
+      "compiling": "编译中…",
+      "compiled": "已编译 · {count} 条规则 · {ms} ms",
+      "cached": " · 已缓存",
+      "error": "编译错误",
+      "ready": "就绪"
+    },
+    "optionsLabel": "选项（JSON）",
+    "optionsAria": "演练场选项 JSON",
+    "previewLabel": "预览文本",
+    "previewAria": "演练场预览文本",
+    "editNote": "编辑选项会在浏览器里编译一个新字体。",
+    "noteCounter": "在预览里多输入几个 # 来推进状态机。",
+    "noteText": "修改预览文本不需要重新编译。",
+    "previewNoteBefore": "预览字体会在内存中生成，通过 ",
+    "previewNoteAfter": " 加载。输入框的值始终是你输入的字符。",
+    "recipes": {
+      "counter": {
+        "label": "状态机",
+        "title": "用 GSUB 状态写成的计数器",
+        "description": "输入每个 # 时，一条链式 lookup 会推进十状态循环。文本值仍然是井号。"
+      },
+      "pronunciation": {
+        "label": "短语样式",
+        "title": "单词中的不发音字母淡出",
+        "description": "短语规则匹配整个单词，只给选定的字符区间设置样式。加上 boundaryEdges 可以在输入框边缘匹配。"
+      },
+      "figures": {
+        "label": "合成特性",
+        "title": "从任意字体生成 OpenType 数字",
+        "description": "轮廓变换会生成旧式、上标和下标数字，并通过标准 OpenType 特性标签暴露。"
+      },
+      "palettes": {
+        "label": "调色板",
+        "title": "一个字体，多套 CPAL 主题",
+        "description": "自定义 CPAL 调色板通过 CSS font-palette 选择。这里切换当前调色板不需要重新编译另一个字体。"
+      }
+    },
+    "download": "下载 .ttf",
+    "copyConfig": "复制配置",
+    "extraRulesLabel": "附加规则（JSON）",
+    "extraRulesAria": "附加规则 JSON",
+    "inspectorTitle": "产物检查",
+    "inspectorFeature": "特性",
+    "inspectorLookup": "Lookup",
+    "inspectorLookups": "Lookup（{count}）",
+    "inspectorSubtables": "子表：{count}",
+    "inspectorType": "类型",
+    "inspectorEmpty": "没有生成规则。",
+    "inspectorGlyph": "字形",
+    "inspectorLayers": "图层",
+    "inspectorForeground": "前景色",
+    "inspectorPalette": "调色板 {index}"
+  },
+  "presetPlayground": {
+    "caption": "实时演练场 · {preset}",
+    "buildTime": "构建时样例",
+    "featureAria": "OpenType 特性",
+    "optionsAria": "预设选项 JSON",
+    "previewAria": "预设预览文本",
+    "noteBefore": "传给 ",
+    "noteAfter": " 编辑选项会使用共享 Rust WASM 核心在浏览器里重新编译这个预设；修改预览文本不需要重新编译。",
+    "inspect": "查看产物"
+  },
+  "presetApi": {
+    "option": "选项",
+    "type": "类型",
+    "default": "默认值",
+    "description": "说明"
+  },
+  "liveRuleDemo": {
+    "caption": "实时规则",
+    "ruleLabel": "规则（JSON）",
+    "ruleAria": "规则 JSON",
+    "previewLabel": "预览文本",
+    "previewAria": "规则预览文本"
+  }
+}

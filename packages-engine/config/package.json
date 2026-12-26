@@ -1,0 +1,31 @@
+{
+  "name": "@unofont/config",
+  "version": "0.0.1",
+  "type": "module",
+  "description": "Config loader for unofont",
+  "license": "MIT",
+  "exports": {
+    ".": "./dist/index.mjs",
+    "./package.json": "./package.json"
+  },
+  "types": "./dist/index.d.mts",
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsdown src/index.ts --format esm --dts --clean"
+  },
+  "dependencies": {
+    "@unofont/core": "workspace:*",
+    "consola": "^3.4.0",
+    "unconfig": "^7.3.0"
+  },
+  "author": "froQ",
+  "homepage": "https://github.com/0froq/unofont#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/0froq/unofont.git",
+    "directory": "packages-engine/config"
+  },
+  "bugs": "https://github.com/0froq/unofont/issues"
+}

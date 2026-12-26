@@ -1,0 +1,794 @@
+{
+  "template-vars": {
+    "factory": "presetTemplateVars",
+    "options": [
+      {
+        "name": "doubleBrace",
+        "type": "boolean",
+        "optional": true,
+        "default": "true",
+        "description": "`{{ name }}` spans."
+      },
+      {
+        "name": "dollarBrace",
+        "type": "boolean",
+        "optional": true,
+        "default": "true",
+        "description": "`${name}` spans."
+      },
+      {
+        "name": "brace",
+        "type": "boolean",
+        "optional": true,
+        "default": "true",
+        "description": "`{name}` spans."
+      },
+      {
+        "name": "printf",
+        "type": "boolean",
+        "optional": true,
+        "default": "true",
+        "description": "printf tokens `%s`, `%d`, `%f`, `%i`, `%o`, `%j`."
+      },
+      {
+        "name": "dollar",
+        "type": "boolean",
+        "optional": true,
+        "default": "true",
+        "description": "`$NAME` environment variables."
+      },
+      {
+        "name": "mention",
+        "type": "boolean",
+        "optional": true,
+        "default": "true",
+        "description": "Match `@handle` mentions. Set `false` when using `presetMentions` so the dedicated mention preset owns the `@` prefix."
+      },
+      {
+        "name": "color",
+        "type": "ColorValue",
+        "optional": true,
+        "default": "'templateVar'",
+        "description": "Interior and token color."
+      },
+      {
+        "name": "delimiterColor",
+        "type": "ColorValue",
+        "optional": true,
+        "default": "'templateDelimiter'",
+        "description": "Delimiter color."
+      },
+      {
+        "name": "content",
+        "type": "string",
+        "optional": true,
+        "default": "printable ASCII",
+        "description": "Characters allowed inside brace spans."
+      }
+    ]
+  },
+  "markdown": {
+    "factory": "presetMarkdown",
+    "options": [
+      {
+        "name": "markerColor",
+        "type": "ColorValue",
+        "optional": true,
+        "default": "'mdMarker'",
+        "description": "Syntax marker and delimiter color."
+      },
+      {
+        "name": "headingColor",
+        "type": "ColorValue",
+        "optional": true,
+        "default": "'mdHeading'",
+        "description": "Heading marker and text color."
+      },
+      {
+        "name": "headingWeight",
+        "type": "number",
+        "optional": true,
+        "default": "700",
+        "description": "Weight from the base font's `wght` axis for heading lines. Static bases keep their default weight."
+      },
+      {
+        "name": "strongColor",
+        "type": "ColorValue",
+        "optional": true,
+        "default": "'mdStrong'",
+        "description": "Bold span interior color."
+      },
+      {
+        "name": "strongWeight",
+        "type": "number",
+        "optional": true,
+        "default": "700",
+        "description": "Weight for `**bold**` and `__bold__` spans. Static bases keep their default weight."
+      },
+      {
+        "name": "codeColor",
+        "type": "ColorValue",
+        "optional": true,
+        "default": "'mdCode'",
+        "description": "Inline code color."
+      },
+      {
+        "name": "linkColor",
+        "type": "ColorValue",
+        "optional": true,
+        "default": "'mdLink'",
+        "description": "Link text color."
+      },
+      {
+        "name": "content",
+        "type": "string",
+        "optional": true,
+        "default": "printable ASCII",
+        "description": "Characters allowed inside inline code, strong and link spans."
+      },
+      {
+        "name": "theme",
+        "type": "MarkdownThemeInput",
+        "optional": true,
+        "default": "none",
+        "description": "Shiki/TextMate theme object, `{ light, dark }` pair, or a built-in LiG name."
+      },
+      {
+        "name": "headings",
+        "type": "boolean",
+        "optional": true,
+        "default": "true",
+        "description": "Style heading lines."
+      },
+      {
+        "name": "blockquote",
+        "type": "boolean",
+        "optional": true,
+        "default": "true",
+        "description": "Style block quotes."
+      },
+      {
+        "name": "lists",
+        "type": "boolean",
+        "optional": true,
+        "default": "true",
+        "description": "Style list markers."
+      },
+      {
+        "name": "inlineCode",
+        "type": "boolean",
+        "optional": true,
+        "default": "true",
+        "description": "Style inline code spans."
+      },
+      {
+        "name": "emphasis",
+        "type": "boolean",
+        "optional": true,
+        "default": "true",
+        "description": "Style emphasis spans."
+      },
+      {
+        "name": "links",
+        "type": "boolean",
+        "optional": true,
+        "default": "true",
+        "description": "Style link text."
+      },
+      {
+        "name": "horizontalRule",
+        "type": "boolean",
+        "optional": true,
+        "default": "true",
+        "description": "Style horizontal rules."
+      }
+    ]
+  },
+  "number-groups": {
+    "factory": "presetNumberGroups",
+    "options": [
+      {
+        "name": "gap",
+        "type": "number",
+        "optional": true,
+        "default": "0.22 em",
+        "description": "Extra advance after each group boundary digit, in font units."
+      },
+      {
+        "name": "separator",
+        "type": "string",
+        "optional": true,
+        "default": "' '",
+        "description": "Visual separator between groups. Use `' '` for gap only or `','` to draw a comma in the gap."
+      },
+      {
+        "name": "colors",
+        "type": "[ColorValue, ColorValue]",
+        "optional": true,
+        "default": "none",
+        "description": "Optional `[even, odd]` tint pair counted from the right."
+      },
+      {
+        "name": "minDigits",
+        "type": "number",
+        "optional": true,
+        "default": "4",
+        "description": "Minimum digits before grouping applies, up to 4."
+      }
+    ]
+  },
+  "secret-guard": {
+    "factory": "presetSecretGuard",
+    "options": [
+      {
+        "name": "prefixes",
+        "type": "string[]",
+        "optional": true,
+        "default": "built-in list",
+        "description": "Token prefixes to flag, including common API keys, bearer headers and cloud access keys."
+      },
+      {
+        "name": "color",
+        "type": "ColorValue",
+        "optional": true,
+        "default": "'secret'",
+        "description": "Warning color."
+      },
+      {
+        "name": "underline",
+        "type": "boolean",
+        "optional": true,
+        "default": "true",
+        "description": "Underline the whole token, prefix and body."
+      },
+      {
+        "name": "maskString",
+        "type": "string",
+        "optional": true,
+        "default": "none",
+        "description": "Single character used to replace the token body after the prefix. Empty or omitted keeps the characters visible."
+      }
+    ]
+  },
+  "writing-lint": {
+    "factory": "presetWritingLint",
+    "options": [
+      {
+        "name": "cliches",
+        "type": "string[]",
+        "optional": true,
+        "default": "built-in list",
+        "description": "Cliché phrases with a case-insensitive wavy underline. Pass `[]` to disable."
+      },
+      {
+        "name": "weaselWords",
+        "type": "string[]",
+        "optional": true,
+        "default": "built-in list",
+        "description": "Hedge and absolute words matched as whole words. Pass `[]` to disable."
+      },
+      {
+        "name": "doubleSpace",
+        "type": "boolean",
+        "optional": true,
+        "default": "true",
+        "description": "Flag runs of two spaces."
+      },
+      {
+        "name": "straightQuotes",
+        "type": "boolean",
+        "optional": true,
+        "default": "false",
+        "description": "Flag straight quotes with a subtle underline."
+      },
+      {
+        "name": "rules",
+        "type": "WordRule[]",
+        "optional": true,
+        "default": "none",
+        "description": "Extra literal `WordRule` entries, for example a custom dictionary."
+      },
+      {
+        "name": "clicheColor",
+        "type": "ColorValue",
+        "optional": true,
+        "default": "'lintCliche'",
+        "description": "Per-channel cliché underline color."
+      },
+      {
+        "name": "weaselColor",
+        "type": "ColorValue",
+        "optional": true,
+        "default": "'lintWeasel'",
+        "description": "Per-channel weasel word underline color."
+      },
+      {
+        "name": "spaceColor",
+        "type": "ColorValue",
+        "optional": true,
+        "default": "'lintSpace'",
+        "description": "Per-channel double-space underline color."
+      },
+      {
+        "name": "quoteColor",
+        "type": "ColorValue",
+        "optional": true,
+        "default": "'lintQuote'",
+        "description": "Per-channel straight-quote underline color."
+      },
+      {
+        "name": "style",
+        "type": "UnderlineKind",
+        "optional": true,
+        "default": "'wavy'",
+        "description": "Underline style for clichés."
+      }
+    ]
+  },
+  "url-focus": {
+    "factory": "presetUrlFocus",
+    "options": [
+      {
+        "name": "scheme",
+        "type": "boolean",
+        "optional": true,
+        "default": "true",
+        "description": "Dim `https://`, `http://` and `www.`."
+      },
+      {
+        "name": "tracking",
+        "type": "boolean",
+        "optional": true,
+        "default": "true",
+        "description": "Dim tracking query keys and their values."
+      },
+      {
+        "name": "trackingParams",
+        "type": "string[]",
+        "optional": true,
+        "default": "built-in list",
+        "description": "Override the tracked parameter names."
+      },
+      {
+        "name": "maskString",
+        "type": "string",
+        "optional": true,
+        "default": "none",
+        "description": "Single character used to mask tracking parameter values. Empty or omitted keeps the values visible."
+      },
+      {
+        "name": "color",
+        "type": "ColorValue",
+        "optional": true,
+        "default": "'urlDim'",
+        "description": "Dim color."
+      }
+    ]
+  },
+  "brand-casing": {
+    "factory": "presetBrandCasing",
+    "options": [
+      {
+        "name": "words",
+        "type": "string[]",
+        "optional": false,
+        "default": "required",
+        "description": "Canonical spellings, e.g. `['GitHub', 'JavaScript', 'macOS']`."
+      },
+      {
+        "name": "boundary",
+        "type": "WordRule['boundary']",
+        "optional": true,
+        "default": "none",
+        "description": "Optional word boundary mode."
+      },
+      {
+        "name": "variants",
+        "type": "boolean",
+        "optional": true,
+        "default": "true",
+        "description": "Generate common mistyped case variants automatically."
+      }
+    ]
+  },
+  "log-colors": {
+    "factory": "presetLogColors",
+    "options": [
+      {
+        "name": "levels",
+        "type": "Record<string, string>",
+        "optional": true,
+        "default": "FATAL/ERROR → error, WARN → warn, INFO → info, DEBUG → debug",
+        "description": "Map of literal level text to theme color token or hex color."
+      },
+      {
+        "name": "colors",
+        "type": "Record<string, ColorValue>",
+        "optional": true,
+        "default": "built-in theme tokens",
+        "description": "Override the level colors."
+      },
+      {
+        "name": "boundary",
+        "type": "WordRule['boundary']",
+        "optional": true,
+        "default": "none",
+        "description": "Optional word boundary mode."
+      },
+      {
+        "name": "caseInsensitive",
+        "type": "boolean",
+        "optional": true,
+        "default": "false",
+        "description": "Also color lowercase and mixed-case level words. Keep ordinary words like `info` uncolored by default."
+      }
+    ]
+  },
+  "cliche-underline": {
+    "factory": "presetClicheUnderline",
+    "options": [
+      {
+        "name": "phrases",
+        "type": "string[]",
+        "optional": true,
+        "default": "five built-in clichés",
+        "description": "Phrases to underline."
+      },
+      {
+        "name": "style",
+        "type": "UnderlineKind",
+        "optional": true,
+        "default": "'wavy'",
+        "description": "Underline style."
+      },
+      {
+        "name": "color",
+        "type": "ColorValue",
+        "optional": true,
+        "default": "'cliche'",
+        "description": "Underline color token, hex color or light/dark pair."
+      },
+      {
+        "name": "boundary",
+        "type": "WordRule['boundary']",
+        "optional": true,
+        "default": "none",
+        "description": "Optional word boundary mode."
+      },
+      {
+        "name": "caseInsensitive",
+        "type": "boolean",
+        "optional": true,
+        "default": "true",
+        "description": "Match phrases regardless of case, including sentence-initial and all-caps forms."
+      }
+    ]
+  },
+  "typo-fix": {
+    "factory": "presetTypoFix",
+    "options": [
+      {
+        "name": "typos",
+        "type": "Record<string, string>",
+        "optional": true,
+        "default": "curated English list",
+        "description": "Misspelling to correction map."
+      },
+      {
+        "name": "boundary",
+        "type": "boolean",
+        "optional": true,
+        "default": "true",
+        "description": "Reject matches inside a larger word."
+      }
+    ]
+  },
+  "mentions": {
+    "factory": "presetMentions",
+    "options": [
+      {
+        "name": "mentions",
+        "type": "boolean",
+        "optional": true,
+        "default": "true",
+        "description": "Match `@mentions`."
+      },
+      {
+        "name": "tags",
+        "type": "boolean",
+        "optional": true,
+        "default": "true",
+        "description": "Match `#tags` and `#channels`."
+      },
+      {
+        "name": "mentionColor",
+        "type": "ColorValue",
+        "optional": true,
+        "default": "'mention'",
+        "description": "Mention color token, hex or light/dark pair."
+      },
+      {
+        "name": "tagColor",
+        "type": "ColorValue",
+        "optional": true,
+        "default": "'tag'",
+        "description": "Tag color token, hex or light/dark pair."
+      },
+      {
+        "name": "mentionTail",
+        "type": "string",
+        "optional": true,
+        "default": "letters, digits, `/`, `_`, `.` and `-`",
+        "description": "Characters allowed after `@`."
+      },
+      {
+        "name": "tagTail",
+        "type": "string",
+        "optional": true,
+        "default": "letters, digits, `_` and `-`",
+        "description": "Characters allowed after `#`."
+      },
+      {
+        "name": "boundary",
+        "type": "PrefixRule['boundary']",
+        "optional": true,
+        "default": "'left'",
+        "description": "Left boundary mode that skips emails like `user@example.com`."
+      }
+    ]
+  },
+  "hex": {
+    "factory": "presetHex",
+    "options": [
+      {
+        "name": "levels",
+        "type": "number",
+        "optional": true,
+        "default": "8",
+        "description": "Quantization levels per RGB channel, 2 to 16."
+      },
+      {
+        "name": "short",
+        "type": "boolean",
+        "optional": true,
+        "default": "false",
+        "description": "Also match 3-digit `#RGB` colors."
+      },
+      {
+        "name": "dot",
+        "type": "string",
+        "optional": true,
+        "default": "'●'",
+        "description": "Unicode dot character for the color marker. Falls back to `•` or `○` when missing."
+      }
+    ]
+  },
+  "shortcuts": {
+    "factory": "presetShortcuts",
+    "options": [
+      {
+        "name": "modifiers",
+        "type": "string[]",
+        "optional": true,
+        "default": "Ctrl, Control, Cmd, Command, Alt, Option, Shift, Meta, Super",
+        "description": "Modifier names without the trailing `+`."
+      },
+      {
+        "name": "tail",
+        "type": "string",
+        "optional": true,
+        "default": "letters, digits, `+`",
+        "description": "Characters allowed after the modifier prefix, for example key names and extra `+` segments."
+      },
+      {
+        "name": "color",
+        "type": "ColorValue",
+        "optional": true,
+        "default": "'shortcut'",
+        "description": "Shortcut text color token, hex or light/dark pair."
+      },
+      {
+        "name": "weight",
+        "type": "number",
+        "optional": true,
+        "default": "none",
+        "description": "Optional variable weight for the key part when the base font has a `wght` axis. Ignored on static bases."
+      },
+      {
+        "name": "boundary",
+        "type": "PrefixRule['boundary']",
+        "optional": true,
+        "default": "'left'",
+        "description": "Optional word boundary mode."
+      }
+    ]
+  },
+  "search-operators": {
+    "factory": "presetSearchOperators",
+    "options": [
+      {
+        "name": "operators",
+        "type": "string[]",
+        "optional": true,
+        "default": "common mail, issue and docs operators",
+        "description": "Operator names without the colon."
+      },
+      {
+        "name": "operatorColor",
+        "type": "ColorValue",
+        "optional": true,
+        "default": "'queryOperator'",
+        "description": "Color for the operator name and colon."
+      },
+      {
+        "name": "valueColor",
+        "type": "ColorValue",
+        "optional": true,
+        "default": "none",
+        "description": "Optional color for the operator value. Omit to keep the normal text color."
+      },
+      {
+        "name": "tail",
+        "type": "string",
+        "optional": true,
+        "default": "letters, digits, `_-.@:/+*?`",
+        "description": "Characters allowed in the operator value."
+      },
+      {
+        "name": "boundary",
+        "type": "PrefixRule['boundary']",
+        "optional": true,
+        "default": "'left'",
+        "description": "Left boundary mode that rejects matches inside a longer word."
+      }
+    ]
+  },
+  "versions": {
+    "factory": "presetVersions",
+    "options": [
+      {
+        "name": "prefixes",
+        "type": "string[]",
+        "optional": true,
+        "default": "['v']",
+        "description": "Version prefixes."
+      },
+      {
+        "name": "color",
+        "type": "ColorValue",
+        "optional": true,
+        "default": "none",
+        "description": "One color for the whole version string, including prefix and dots. Cannot combine with `colors`."
+      },
+      {
+        "name": "colors",
+        "type": "[ColorValue, ColorValue, ColorValue]",
+        "optional": true,
+        "default": "taze red, cyan and green",
+        "description": "Three colors for major, minor and patch parts in that order."
+      },
+      {
+        "name": "prefixColor",
+        "type": "ColorValue",
+        "optional": true,
+        "default": "'versionPrefix'",
+        "description": "Prefix color when using `colors` or defaults."
+      },
+      {
+        "name": "dotColor",
+        "type": "ColorValue",
+        "optional": true,
+        "default": "'versionDot'",
+        "description": "Dot separator color when using `colors` or defaults."
+      },
+      {
+        "name": "majorColor",
+        "type": "ColorValue",
+        "optional": true,
+        "default": "'versionMajor'",
+        "description": "Major version color override."
+      },
+      {
+        "name": "minorColor",
+        "type": "ColorValue",
+        "optional": true,
+        "default": "'versionMinor'",
+        "description": "Minor version color override."
+      },
+      {
+        "name": "patchColor",
+        "type": "ColorValue",
+        "optional": true,
+        "default": "'versionPatch'",
+        "description": "Patch version color override."
+      }
+    ]
+  },
+  "metrics": {
+    "factory": "presetMetrics",
+    "options": [
+      {
+        "name": "metrics",
+        "type": "MetricGroup[]",
+        "optional": true,
+        "default": "milliseconds and percentages",
+        "description": "Metric groups matched by unit suffix."
+      },
+      {
+        "name": "colorUnit",
+        "type": "boolean",
+        "optional": true,
+        "default": "true",
+        "description": "Color the unit with the same threshold color."
+      },
+      {
+        "name": "maxDigits",
+        "type": "number",
+        "optional": true,
+        "default": "5",
+        "description": "Maximum integer digits handled."
+      },
+      {
+        "name": "maxFractionDigits",
+        "type": "number",
+        "optional": true,
+        "default": "2",
+        "description": "Maximum fraction digits handled."
+      },
+      {
+        "name": "colors",
+        "type": "Record<string, ColorValue>",
+        "optional": true,
+        "default": "built-in theme tokens",
+        "description": "Extra or overriding theme color tokens."
+      }
+    ]
+  },
+  "figures": {
+    "factory": "presetFigures",
+    "options": [
+      {
+        "name": "oldstyle",
+        "type": "boolean",
+        "optional": true,
+        "default": "true",
+        "description": "Generate oldstyle figures under the `onum` feature."
+      },
+      {
+        "name": "superscript",
+        "type": "boolean",
+        "optional": true,
+        "default": "true",
+        "description": "Generate superscript figures under `sups`."
+      },
+      {
+        "name": "subscript",
+        "type": "boolean",
+        "optional": true,
+        "default": "true",
+        "description": "Generate subscript figures under `subs`."
+      },
+      {
+        "name": "weight",
+        "type": "number",
+        "optional": true,
+        "default": "none",
+        "description": "Optional variable weight applied to the generated figure glyphs."
+      },
+      {
+        "name": "color",
+        "type": "ColorValue",
+        "optional": true,
+        "default": "none",
+        "description": "Optional color token or hex color applied to generated figures."
+      },
+      {
+        "name": "name",
+        "type": "string",
+        "optional": true,
+        "default": "none",
+        "description": ""
+      }
+    ]
+  }
+}

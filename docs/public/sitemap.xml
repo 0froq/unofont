@@ -1,0 +1,159 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://unofont.dev/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://unofont.dev/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://unofont.dev/zh"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://unofont.dev/"/>
+  </url>
+  <url>
+    <loc>https://unofont.dev/zh</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://unofont.dev/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://unofont.dev/zh"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://unofont.dev/"/>
+  </url>
+  <url>
+    <loc>https://unofont.dev/playground</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://unofont.dev/playground"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://unofont.dev/zh/playground"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://unofont.dev/playground"/>
+  </url>
+  <url>
+    <loc>https://unofont.dev/zh/playground</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://unofont.dev/playground"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://unofont.dev/zh/playground"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://unofont.dev/playground"/>
+  </url>
+  <url>
+    <loc>https://unofont.dev/docs</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://unofont.dev/docs"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://unofont.dev/zh/docs"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://unofont.dev/docs"/>
+  </url>
+  <url>
+    <loc>https://unofont.dev/zh/docs</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://unofont.dev/docs"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://unofont.dev/zh/docs"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://unofont.dev/docs"/>
+  </url>
+  <url>
+    <loc>https://unofont.dev/changelog</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://unofont.dev/changelog"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://unofont.dev/zh/changelog"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://unofont.dev/changelog"/>
+  </url>
+  <url>
+    <loc>https://unofont.dev/zh/changelog</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://unofont.dev/changelog"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://unofont.dev/zh/changelog"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://unofont.dev/changelog"/>
+  </url>
+  <url>
+    <loc>https://unofont.dev/guide/configuration</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://unofont.dev/guide/configuration"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://unofont.dev/zh/guide/configuration"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://unofont.dev/guide/configuration"/>
+  </url>
+  <url>
+    <loc>https://unofont.dev/zh/guide/configuration</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://unofont.dev/guide/configuration"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://unofont.dev/zh/guide/configuration"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://unofont.dev/guide/configuration"/>
+  </url>
+  <url>
+    <loc>https://unofont.dev/guide/rules</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://unofont.dev/guide/rules"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://unofont.dev/zh/guide/rules"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://unofont.dev/guide/rules"/>
+  </url>
+  <url>
+    <loc>https://unofont.dev/zh/guide/rules</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://unofont.dev/guide/rules"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://unofont.dev/zh/guide/rules"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://unofont.dev/guide/rules"/>
+  </url>
+  <url>
+    <loc>https://unofont.dev/guide/web-apps</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://unofont.dev/guide/web-apps"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://unofont.dev/zh/guide/web-apps"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://unofont.dev/guide/web-apps"/>
+  </url>
+  <url>
+    <loc>https://unofont.dev/zh/guide/web-apps</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://unofont.dev/guide/web-apps"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://unofont.dev/zh/guide/web-apps"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://unofont.dev/guide/web-apps"/>
+  </url>
+  <url>
+    <loc>https://unofont.dev/guide/capabilities</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://unofont.dev/guide/capabilities"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://unofont.dev/zh/guide/capabilities"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://unofont.dev/guide/capabilities"/>
+  </url>
+  <url>
+    <loc>https://unofont.dev/zh/guide/capabilities</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://unofont.dev/guide/capabilities"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://unofont.dev/zh/guide/capabilities"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://unofont.dev/guide/capabilities"/>
+  </url>
+  <url>
+    <loc>https://unofont.dev/guide/presets</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://unofont.dev/guide/presets"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://unofont.dev/zh/guide/presets"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://unofont.dev/guide/presets"/>
+  </url>
+  <url>
+    <loc>https://unofont.dev/zh/guide/presets</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://unofont.dev/guide/presets"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://unofont.dev/zh/guide/presets"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://unofont.dev/guide/presets"/>
+  </url>
+  <url>
+    <loc>https://unofont.dev/guide/vite</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://unofont.dev/guide/vite"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://unofont.dev/zh/guide/vite"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://unofont.dev/guide/vite"/>
+  </url>
+  <url>
+    <loc>https://unofont.dev/zh/guide/vite</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://unofont.dev/guide/vite"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://unofont.dev/zh/guide/vite"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://unofont.dev/guide/vite"/>
+  </url>
+  <url>
+    <loc>https://unofont.dev/guide/cli</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://unofont.dev/guide/cli"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://unofont.dev/zh/guide/cli"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://unofont.dev/guide/cli"/>
+  </url>
+  <url>
+    <loc>https://unofont.dev/zh/guide/cli</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://unofont.dev/guide/cli"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://unofont.dev/zh/guide/cli"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://unofont.dev/guide/cli"/>
+  </url>
+  <url>
+    <loc>https://unofont.dev/guide/how-it-works</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://unofont.dev/guide/how-it-works"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://unofont.dev/zh/guide/how-it-works"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://unofont.dev/guide/how-it-works"/>
+  </url>
+  <url>
+    <loc>https://unofont.dev/zh/guide/how-it-works</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://unofont.dev/guide/how-it-works"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://unofont.dev/zh/guide/how-it-works"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://unofont.dev/guide/how-it-works"/>
+  </url>
+  <url>
+    <loc>https://unofont.dev/guide/limits</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://unofont.dev/guide/limits"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://unofont.dev/zh/guide/limits"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://unofont.dev/guide/limits"/>
+  </url>
+  <url>
+    <loc>https://unofont.dev/zh/guide/limits</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://unofont.dev/guide/limits"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://unofont.dev/zh/guide/limits"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://unofont.dev/guide/limits"/>
+  </url>
+</urlset>
