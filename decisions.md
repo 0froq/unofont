@@ -53,9 +53,15 @@ evidence: `Preset` in core types carries `name`, `enforce`, nested `presets`, `f
 decision: Minimal Preset contract: `{ name, rules, theme? }`. Every factory accepts `options = {}` and stamps any preset-level option (such as feature) onto its generated rules. `feature`/`priority` live on individual rules; nested presets and `enforce` are removed; composition and ordering are owned by config registries.
 
 ## J1  Where is the boundary between public authoring API and low-level font tooling?
-status: open
+status: settled
 edges: raised-by->I1
-evidence: `packages-presets/unofont/src/index.ts` does `export * from '@unofont/core'` and re-exports all 17 preset packages; `packages-engine/core/src/index.ts` exports `defineConfig`, `definePreset`, `defineRule`, `resolveConfig(s)`, `buildPlan`, `createCompiler`, `createRuntimeCompiler`, shape helpers, and every internal type; docs reference both authoring config and `Compiler.extract` / `buildPlan` / `createRuntimeCompiler`.
+evidence: `packages-presets/unofont/src/index.ts` does `export * from '@unofont/core'` and re-exports all 17 preset packages; `packages-engine/core/src/index.ts` exports `defineConfig`, `definePreset`, `defineRule`, `resolveConfig(s)`, `buildPlan`, `createCompiler`, `createRuntimeCompiler`, shape helpers, and every internal type; docs reference both authoring config and `Compiler.extract` / `buildPlan` / `createRuntimeCompiler`; UnoCSS documents `@unocss/core` publicly as its engine/tooling layer while `unocss` is a convenience meta package re-exporting core, official presets and integration subpaths.
+decision: Two documented layers, UnoCSS-style. `@unofont/core` is a public low-level engine/tooling API (plan, compiler, runtime compiler, extract, shape helpers, primitive types). The authoring layer (defineConfig, named registries, preset packages, Vite/CLI) is the primary user path. The `unofont` meta package is a convenience entry re-exporting core and official presets; the boundary is defined by package/documentation layer, not by hiding every low-level export.
+
+## K1  Can font entries use inline rules/presets, or only reference top-level names?
+status: open
+edges: raised-by->J1
+evidence: `docs/unofont.config.ts` currently repeats inline preset factories inside every font and also has a one-off `TODO` word rule and font-specific theme colors; the proposed registries need to hold configured preset instances, while one-off literal rules are inherently font-specific.
 
 ## F1  Is an ephemeral in-memory font (no distributed compiled font file) the acceptable runtime model?
 status: settled
