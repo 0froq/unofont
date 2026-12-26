@@ -65,9 +65,15 @@ evidence: `docs/unofont.config.ts` currently repeats inline preset factories ins
 decision: Mixed form. Top-level registries define reusable presets/rules/themes; font entries accept either a name string referencing a top-level definition or an inline object/array/result. Registries hold concrete definitions only (no alias chains); references resolve to the registry entry and inline entries stay local to that font.
 
 ## L1  How should mixed references and inline entries resolve and merge?
-status: open
+status: settled
 edges: raised-by->K1
 evidence: `packages-engine/core/src/define.ts` currently resolves shared presets/rules/theme before font ones, dedupes presets by name keeping the first occurrence, and appends rules in order; with top-level registries and inline entries there is no existing order rule for a mixed array.
+decision: In-place expansion. Arrays resolve left-to-right; a name string expands at its position and inline entries stay in place. Presets dedupe by name keeping the first occurrence; rules concatenate in order. Top-level registries hold concrete definitions, not aliases.
+
+## M1  Should config accept bare preset factories or require explicit factory calls?
+status: open
+edges: raised-by->L1
+evidence: `PresetInput = Preset | PresetFactory` and `resolvePreset` currently invokes a bare function with no arguments; docs config mostly calls factories explicitly (`presetHex()`), while `PresetFactory` accepts options and minimal Preset says every factory takes `options = {}`; a bare factory would silently drop its options.
 
 ## F1  Is an ephemeral in-memory font (no distributed compiled font file) the acceptable runtime model?
 status: settled
