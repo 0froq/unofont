@@ -59,9 +59,15 @@ evidence: `packages-presets/unofont/src/index.ts` does `export * from '@unofont/
 decision: Two documented layers, UnoCSS-style. `@unofont/core` is a public low-level engine/tooling API (plan, compiler, runtime compiler, extract, shape helpers, primitive types). The authoring layer (defineConfig, named registries, preset packages, Vite/CLI) is the primary user path. The `unofont` meta package is a convenience entry re-exporting core and official presets; the boundary is defined by package/documentation layer, not by hiding every low-level export.
 
 ## K1  Can font entries use inline rules/presets, or only reference top-level names?
-status: open
+status: settled
 edges: raised-by->J1
 evidence: `docs/unofont.config.ts` currently repeats inline preset factories inside every font and also has a one-off `TODO` word rule and font-specific theme colors; the proposed registries need to hold configured preset instances, while one-off literal rules are inherently font-specific.
+decision: Mixed form. Top-level registries define reusable presets/rules/themes; font entries accept either a name string referencing a top-level definition or an inline object/array/result. Registries hold concrete definitions only (no alias chains); references resolve to the registry entry and inline entries stay local to that font.
+
+## L1  How should mixed references and inline entries resolve and merge?
+status: open
+edges: raised-by->K1
+evidence: `packages-engine/core/src/define.ts` currently resolves shared presets/rules/theme before font ones, dedupes presets by name keeping the first occurrence, and appends rules in order; with top-level registries and inline entries there is no existing order rule for a mixed array.
 
 ## F1  Is an ephemeral in-memory font (no distributed compiled font file) the acceptable runtime model?
 status: settled
