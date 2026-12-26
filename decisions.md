@@ -30,5 +30,9 @@ decision: No CSS utility-class layer or template scanner. The deliverable is the
 
 ## E1  Where and when does the brief compile happen: build-time, browser runtime, or both?
 status: open
-edges: raised-by->D1
+edges: blocks->F1, raised-by->D1
 evidence: Node `buildFont`, CLI and `@unofont/vite` compile static TTF/WOFF2 at build/dev; the Vite plugin rebuilds when config or base font changes; `packages-engine/core/src/runtime.ts` exposes `createRuntimeCompiler` and the docs playground compiles a font in the browser with an LRU plan cache.
+
+## F1  Is an ephemeral in-memory font (no distributed compiled font file) the acceptable runtime model?
+status: open
+evidence: browser text shaping requires font data in the font engine; CSS `@font-face` and the `FontFace` API consume a URL or `ArrayBuffer`; `createRuntimeCompiler().compile()` returns font bytes; arbitrary glyph changes cannot be applied to `<input>`/`<textarea>` text without a font binary; the docs config currently bundles OFL Geist and JetBrains Mono and build output emits WOFF2 files.
