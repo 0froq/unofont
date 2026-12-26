@@ -71,9 +71,15 @@ evidence: `packages-engine/core/src/define.ts` currently resolves shared presets
 decision: In-place expansion. Arrays resolve left-to-right; a name string expands at its position and inline entries stay in place. Presets dedupe by name keeping the first occurrence; rules concatenate in order. Top-level registries hold concrete definitions, not aliases.
 
 ## M1  Should config accept bare preset factories or require explicit factory calls?
-status: open
+status: settled
 edges: raised-by->L1
 evidence: `PresetInput = Preset | PresetFactory` and `resolvePreset` currently invokes a bare function with no arguments; docs config mostly calls factories explicitly (`presetHex()`), while `PresetFactory` accepts options and minimal Preset says every factory takes `options = {}`; a bare factory would silently drop its options.
+decision: Explicit factory calls only. Configuration and registries hold concrete `Preset` objects (or name references per K1); bare preset factory functions are rejected by types and resolver. `resolvePreset` validates concrete objects and no longer executes functions.
+
+## N1  Where should official preset metadata live for docs, playground and tests?
+status: open
+edges: raised-by->M1
+evidence: `docs/app/utils/preset-playground.ts` duplicates per-preset options/text/features; `docs/unofont.config.ts` repeats sample font configs; `docs/scripts/generate-preset-api.mjs` parses JSDoc from preset packages into generated JSON; `docs/content/guide/presets.md` documents each preset manually; there are 17 separate preset packages.
 
 ## F1  Is an ephemeral in-memory font (no distributed compiled font file) the acceptable runtime model?
 status: settled
