@@ -35,9 +35,10 @@ evidence: current presetTypoFix uses a curated typo list and ligature replacemen
 decision: Keep user-supplied typo data as a supported typed option and support configurable modes: auto-correct, red/green addition/deletion diff, and underline/decoration error indication. Default mode is auto-correct (revisit if needed).
 
 ## Q4  Does presetBrandCasing remain in the v1 catalog?
-status: open
+status: settled
 edges: raised-by->P3
 evidence: the clean-slate draft listed presetBrandCasing under prose/quality; user's catalog feedback covered other atoms but did not mention brand casing; current presetBrandCasing requires options.words; user asked whether to give a default brand list, allow empty options = {}, or fold it into the lint preset.
+decision: Keep presetBrandCasing as a separate atomic preset (not inside ProseLint). Support an optional built-in minimal brand word list controlled by a configuration option; user-supplied words remain supported. Exact replace/extend semantics follow the R1 custom-data convention.
 
 ## R1  What convention should presets use for user-supplied custom data?
 status: open
