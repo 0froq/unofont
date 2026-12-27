@@ -17,21 +17,29 @@ evidence: user rejected incremental add/remove on the current 17-package catalog
 decision: Clean-slate v1 atomic catalog: presetMarkdown, presetTemplates (without @mention), presetMentions, presetHexColors, presetUrls, presetShortcuts, presetLogs, presetSecrets, presetVersions, presetMetrics, presetNumberGroups, presetProseLint, presetTypos. Search operators removed; figures deferred; cliche underline folded into prose lint.
 
 ## Q1  How should presetHexColors expose marker/position/foreground/background rendering?
-status: open
+status: settled
 edges: raised-by->P3
 evidence: current presetHex replaces # in #RRGGBB with a colored Unicode dot quantized to 8 levels/channel; user requested configurable position, marker character, or rendering as text foreground/background; core has hex-color rule and CPAL palette but no glyph-layer foreground/background variants for hex values.
+decision: Support marker, foreground, background and underline render modes in v1; default is the prefix marker dot. Marker mode defaults to placing a configurable dot before the hex token without replacing #; marker position and marker character are configurable. Support #RGB, #RRGGBB and #RRGGBBAA by default with custom pattern support; foreground/background choose color by automatic contrast.
 
 ## Q2  What capability can support metric progress bars or underline progress indicators?
-status: open
+status: settled
 edges: raised-by->P3
 evidence: current presetMetrics classifies number + unit values into threshold ranges and colors them; user brainstormed a small progress bar rendered before/after the value or an underline-as-progress-bar; font shaping cannot compute arbitrary continuous arithmetic at runtime.
+decision: Option A for v1: threshold coloring only, no progress bar or underline progress indicator. Progress-bar ideas remain deferred for later capability design.
 
 ## Q3  What modes should presetTypos expose for correction and error indication?
-status: open
+status: settled
 edges: raised-by->P3
-evidence: current presetTypoFix uses a curated typo list and ligature replacement; user wants configurable auto-correct, red/green addition/deletion diff, or underline/decoration indicating the wrong word.
+evidence: current presetTypoFix uses a curated typo list and ligature replacement; user wants configurable auto-correct, red/green addition/deletion diff, or underline decoration indicating the wrong word; user also requires custom typo data to be supported well.
+decision: Keep user-supplied typo data as a supported typed option and support configurable modes: auto-correct, red/green addition/deletion diff, and underline/decoration error indication. Default mode is auto-correct (revisit if needed).
 
 ## Q4  Does presetBrandCasing remain in the v1 catalog?
 status: open
 edges: raised-by->P3
-evidence: the clean-slate draft listed presetBrandCasing under prose/quality; user's catalog feedback covered the other atoms but did not mention brand casing; current presetBrandCasing requires options.words.
+evidence: the clean-slate draft listed presetBrandCasing under prose/quality; user's catalog feedback covered other atoms but did not mention brand casing; current presetBrandCasing requires options.words; user asked whether to give a default brand list, allow empty options = {}, or fold it into the lint preset.
+
+## R1  What convention should presets use for user-supplied custom data?
+status: open
+edges: raised-by->Q3
+evidence: user requires unofont presets to handle imported custom data well; presets currently accept domain-specific data maps/lists such as typos, cliches, words, trackingParams, operators, modifiers, level maps and metric groups; there is no shared convention for replacing vs extending built-in defaults or loading external data.
