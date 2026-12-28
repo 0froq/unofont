@@ -45,3 +45,8 @@ status: settled
 edges: raised-by->Q3
 evidence: user requires unofont presets to handle imported custom data well; presets currently accept domain-specific data maps/lists such as typos, cliches, words, trackingParams, operators, modifiers, level maps and metric groups; there is no shared convention for replacing vs extending built-in defaults or loading external data.
 decision: Both: each preset keeps domain-named typed data options; a shared helper marks extending built-in defaults (bare value replaces built-ins, helper extends/overrides them); optional built-in minimal lists are enabled by explicit config such as builtins: true. Custom data imported from TS/JSON/files is passed directly as typed values.
+
+## S1  What should presetMarkdown v1 options be?
+status: open
+edges: raised-by->R1
+evidence: `PresetMarkdownOptions` currently has flat `markerColor`, `headingColor`, `headingWeight`, `strongColor`, `strongWeight`, `codeColor`, `linkColor`, `content`, `theme`, seven boolean feature switches, `feature`, `priority`; preset generates heading/blockquote/list/hr word rules, inline-code/strong/link span rules, and theme colors.
