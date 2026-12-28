@@ -41,6 +41,7 @@ evidence: the clean-slate draft listed presetBrandCasing under prose/quality; us
 decision: Keep presetBrandCasing as a separate atomic preset (not inside ProseLint). Support an optional built-in minimal brand word list controlled by a configuration option; user-supplied words remain supported. Exact replace/extend semantics follow the R1 custom-data convention.
 
 ## R1  What convention should presets use for user-supplied custom data?
-status: open
+status: settled
 edges: raised-by->Q3
 evidence: user requires unofont presets to handle imported custom data well; presets currently accept domain-specific data maps/lists such as typos, cliches, words, trackingParams, operators, modifiers, level maps and metric groups; there is no shared convention for replacing vs extending built-in defaults or loading external data.
+decision: Both: each preset keeps domain-named typed data options; a shared helper marks extending built-in defaults (bare value replaces built-ins, helper extends/overrides them); optional built-in minimal lists are enabled by explicit config such as builtins: true. Custom data imported from TS/JSON/files is passed directly as typed values.
