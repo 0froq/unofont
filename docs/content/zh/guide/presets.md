@@ -56,7 +56,7 @@ order: 20
 
 ### Markdown 主题与颜色
 
-`presetMarkdown` 为标记、标题、粗体、行内代码和链接颜色提供浅色/深色 token 对：`mdMarker`、`mdHeading`、`mdStrong`、`mdCode` 和 `mdLink`。可以通过 `theme.colors` 或上面的颜色选项覆盖。
+`presetMarkdown` 为标记、标题、粗体、行内代码和链接颜色提供浅色/深色 token 对：`mdMarker`、`mdHeading`、`mdStrong`、`mdCode` 和 `mdLink`。可以通过 `theme.colors` 或 `colors` 选项覆盖。
 
 `theme` 接受 Shiki/TextMate 主题对象或 `{ light, dark }` 对。只读取主题颜色数据，不打包 Shiki 语法、分词器或运行时。`markup.heading`、`markup.bold`、`markup.inline.raw` 和 `markup.underline.link` 等 Markdown scope 会映射到 `md*` token，缺少某个 scope 时使用内置回退值。
 
