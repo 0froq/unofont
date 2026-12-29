@@ -333,6 +333,7 @@ import { rect, roundedRect } from 'unofont'
 | `color` | 主题 token、十六进制颜色（`#rgb`、`#rgba`、`#rrggbb`、`#rrggbbaa`）或 `{ light, dark }` 对。 |
 | `underline` | `'straight'`、`'wavy'`、`true`（波浪）或 `{ style, color }`。设为 `false` 或省略表示无下划线。 |
 | `weight` | 带 `wght` 轴的可变基础字体上的目标字重，范围 100 到 1000。编译器按该字重实例化基础字形轮廓，并把带样式的文本映射到新字形。静态基础字体会忽略它并保留默认字重。 |
+| `size` | 相对于基础字形轮廓的缩放系数。`1` 保持基础尺寸；其他值会合成缩放后的字形变体和步进宽度。静态和可变基础字体都可用。行高仍由 CSS 控制。 |
 | `position` | GPOS 单点调整定位，单位为字体单位：`{ x?, y?, advance? }`。正 `y` 向上移动。写入字体的 `kern` 特性并应用于带样式的字形变体。 |
 
 类型：

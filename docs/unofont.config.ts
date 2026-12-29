@@ -183,7 +183,7 @@ export default defineConfig({
       ],
     },
     sample('template-vars', presetTemplateVars()),
-    sample('markdown', presetMarkdown({ theme: 'lig-paper' })),
+    sample('markdown', presetMarkdown({ theme: 'lig-paper', sizes: { heading: 1.25, strong: 1.05, code: 0.9 } })),
     sample('number-groups', presetNumberGroups({ separator: ',' })),
     sample('secret-guard', presetSecretGuard({ maskString: '•' })),
     sample('url-focus', presetUrlFocus({ maskString: '•' })),

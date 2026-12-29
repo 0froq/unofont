@@ -45,6 +45,8 @@ export interface TextStyle {
   underline?: boolean | UnderlineKind | UnderlineStyle
   /** Target weight from the base font's wght axis. Requires a variable base with a wght axis. */
   weight?: number
+  /** Scale factor relative to the base glyph outline. 1 keeps the base size; values above or below 1 synthesize scaled glyphs. */
+  size?: number
   /** GPOS single-adjustment placement in font units. */
   position?: PositionAdjustment
 }

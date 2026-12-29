@@ -63,6 +63,7 @@ interface ResolvedStyle {
     color?: ResolvedRgba
   }
   weight?: number
+  size?: number
   position?: { x: number, y: number, advance: number }
 }
 
@@ -239,6 +240,13 @@ function resolveStyle(style: TextStyle | undefined, themeColors: ThemeContext): 
     }
     weight = style.weight
   }
+  let size: number | undefined
+  if (style.size !== undefined) {
+    if (!Number.isFinite(style.size) || style.size <= 0 || style.size > 10) {
+      throw new Error(`invalid style.size ${style.size}: use a number greater than 0 and at most 10`)
+    }
+    size = style.size
+  }
   let position: ResolvedStyle['position']
   if (style.position) {
     const x = style.position.x ?? 0
@@ -251,7 +259,7 @@ function resolveStyle(style: TextStyle | undefined, themeColors: ThemeContext): 
     }
     position = { x: Math.round(x), y: Math.round(y), advance: Math.round(advance) }
   }
-  if (!color && !rawUnderline && weight === undefined && !position) return undefined
+  if (!color && !rawUnderline && weight === undefined && size === undefined && !position) return undefined
   let underline: ResolvedStyle['underline']
   if (rawUnderline) {
     const ulColor = rawUnderline.color ? resolveColor(rawUnderline.color, themeColors) : color
@@ -261,12 +269,13 @@ function resolveStyle(style: TextStyle | undefined, themeColors: ThemeContext): 
     color,
     underline,
     ...(weight !== undefined ? { weight } : {}),
+    ...(size !== undefined ? { size } : {}),
     ...(position ? { position } : {}),
   }
 }
 
 function styleHasContent(style: TextStyle | undefined): boolean {
-  return !!style && (!!style.color || !!style.underline || style.weight !== undefined || !!style.position)
+  return !!style && (!!style.color || !!style.underline || style.weight !== undefined || style.size !== undefined || !!style.position)
 }
 
 function positionKey(position: ResolvedStyle['position']): string {
@@ -332,6 +341,8 @@ class PlanBuilder {
   private variantCache = new Map<string, number>()
   private underlineShapeCache = new Map<string, number>()
   private weightCache = new Map<string, number>()
+  private scaleCache = new Map<string, number>()
+  private scaleCounter = 0
   private compositeCache = new Map<string, number>()
   private keycapShapeCache = new Map<string, number>()
   private keycapDecorated = new Set<number>()
@@ -482,20 +493,56 @@ class PlanBuilder {
     return gid
   }
 
+  private ensureStyledOutline(baseGid: number, style: ResolvedStyle | undefined): number {
+    const size = style?.size
+    const weight = style?.weight
+    const axis = this.info.axes?.find(axis => axis.tag === 'wght')
+    const effectiveWeight = axis && weight !== undefined
+      ? Math.min(axis.max, Math.max(axis.min, weight))
+      : undefined
+    const scaled = size !== undefined && Math.abs(size - 1) > 1e-6
+    if (!scaled && effectiveWeight === undefined) return baseGid
+    if (!scaled) return this.ensureWeightGlyph(baseGid, weight!)
+
+    const key = `${baseGid}:${size}:${effectiveWeight ?? ''}`
+    const cached = this.scaleCache.get(key)
+    if (cached !== undefined) return cached
+    const advance = Math.round((this.info.advances[baseGid] ?? 0) * size!)
+    const gid = this.addGlyph({
+      name: `u.s.${this.scaleCounter++}`,
+      advance,
+      lsb: 0,
+      contours: [],
+      transform: [size!, 0, 0, size!, 0, 0],
+      ...(effectiveWeight !== undefined
+        ? { instance: { glyph: baseGid, weight: effectiveWeight } }
+        : { source: baseGid }),
+    })
+    this.scaleCache.set(key, gid)
+    return gid
+  }
+
+  private styledAdvance(baseGid: number, style: ResolvedStyle | undefined): number {
+    const baseAdvance = this.info.advances[baseGid] ?? 0
+    return style?.size !== undefined && Math.abs(style.size - 1) > 1e-6
+      ? Math.round(baseAdvance * style.size)
+      : baseAdvance
+  }
+
   getVariant(baseGid: number, style: ResolvedStyle): number {
     const key = [
       baseGid,
       style.color?.key ?? '',
       style.underline ? `${style.underline.style}:${style.underline.color?.key ?? ''}` : '',
       style.weight ?? '',
+      style.size ?? '',
       positionKey(style.position),
     ].join('|')
     const cached = this.variantCache.get(key)
     if (cached !== undefined) return cached
 
-    const outlineGid = style.weight !== undefined
-      ? this.ensureWeightGlyph(baseGid, style.weight)
-      : baseGid
+    const outlineGid = this.ensureStyledOutline(baseGid, style)
+    const advance = this.styledAdvance(baseGid, style)
     const layers: [number, number][] = []
     if (style.color) {
       layers.push([outlineGid, this.ensureColor(style.color)])
@@ -504,14 +551,13 @@ class PlanBuilder {
       layers.push([outlineGid, FOREGROUND])
     }
     if (style.underline) {
-      const advance = this.info.advances[baseGid] ?? 0
       const shape = this.ensureUnderlineShape(advance, style.underline.style, baseGid)
       const paletteIndex = style.underline.color ? this.ensureColor(style.underline.color) : FOREGROUND
       layers.push([shape, paletteIndex])
     }
     const gid = this.addGlyph({
       name: `u.c.${this.variantCounter++}`,
-      advance: this.info.advances[baseGid] ?? 0,
+      advance,
       lsb: 0,
       contours: [],
       origin: baseGid,
@@ -548,6 +594,7 @@ class PlanBuilder {
       style?.color?.key ?? '',
       style?.underline ? `${style.underline.style}:${style.underline.color?.key ?? ''}` : '',
       style?.weight ?? '',
+      style?.size ?? '',
       positionKey(style?.position),
       advance,
       role,
@@ -706,6 +753,7 @@ class PlanBuilder {
       style?.color?.key ?? '',
       style?.underline ? `${style.underline.style}:${style.underline.color?.key ?? ''}` : '',
       style?.weight ?? '',
+      style?.size ?? '',
       role,
       extraAdvance,
       originGid,
@@ -713,12 +761,10 @@ class PlanBuilder {
     ].join('|')
     const cached = this.variantCache.get(key)
     if (cached !== undefined) return cached
-    const outlineGid = style?.weight !== undefined
-      ? this.ensureWeightGlyph(baseGid, style.weight)
-      : baseGid
+    const outlineGid = this.ensureStyledOutline(baseGid, style)
     const layers: [number, number][] = []
     layers.push(style?.color ? [outlineGid, this.ensureColor(style.color)] : [outlineGid, FOREGROUND])
-    const advance = (this.info.advances[baseGid] ?? 0) + extraAdvance
+    const advance = this.styledAdvance(baseGid, style) + extraAdvance
     if (style?.underline) {
       const shape = this.ensureUnderlineShape(advance, style.underline.style, originGid)
       const paletteIndex = style.underline.color ? this.ensureColor(style.underline.color) : FOREGROUND

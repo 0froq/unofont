@@ -47,6 +47,18 @@ evidence: user requires unofont presets to handle imported custom data well; pre
 decision: Both: each preset keeps domain-named typed data options; a shared helper marks extending built-in defaults (bare value replaces built-ins, helper extends/overrides them); optional built-in minimal lists are enabled by explicit config such as builtins: true. Custom data imported from TS/JSON/files is passed directly as typed values.
 
 ## S1  What should presetMarkdown v1 options be?
-status: open
+status: settled
 edges: raised-by->R1
 evidence: `PresetMarkdownOptions` currently has flat `markerColor`, `headingColor`, `headingWeight`, `strongColor`, `strongWeight`, `codeColor`, `linkColor`, `content`, `theme`, seven boolean feature switches, `feature`, `priority`; preset generates heading/blockquote/list/hr word rules, inline-code/strong/link span rules, and theme colors.
+decision: Group colors and weights, group syntax switches under `features` (including separate `strikethrough`), drop the public `content` option, and let explicit `colors` override `theme`. Common `feature`/`priority` options remain.
+
+## S2  Can presetMarkdown control font size, indentation and strikethrough from syntax?
+status: settled
+edges: raised-by->S1
+evidence: current TextStyle has color, underline, weight and position only; no scale/size or strike channel; `alternate` rules can transform outlines but are not applied to arbitrary styled spans; GPOS `position` can add advance/x offsets to glyphs; browser line-height and wrapped-line indentation are outside font shaping.
+decision: Add core `style.size` as a relative scale factor that synthesizes scaled glyph outlines and advances, and expose optional `presetMarkdown` `sizes: { heading, strong, code }`. Do not expose indentation because only line-start prefix advance is possible and wrapped-line indentation is CSS-controlled. Strikethrough is a separate Markdown feature and needs its own core strike decoration capability.
+
+## S3  What core capability should render Markdown strikethrough?
+status: open
+edges: raised-by->S2
+evidence: core TextStyle currently has `underline` only; Markdown `~~text~~` is parsed by `presetMarkdown` but has no line-through layer; a strike line can be drawn as a glyph layer akin to underline.

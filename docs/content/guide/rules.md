@@ -333,6 +333,7 @@ Hex digits are quantized into palette entries, so the compiled font carries a bo
 | `color` | Theme token, hex color (`#rgb`, `#rgba`, `#rrggbb`, `#rrggbbaa`) or a `{ light, dark }` pair. |
 | `underline` | `'straight'`, `'wavy'`, `true` (wavy), or `{ style, color }`. Set `false` or omit for none. |
 | `weight` | Target weight on a variable base font's `wght` axis, from `1000`. The compiler instances the base glyph outlines at that weight and maps styled text to the new glyphs. Static bases ignore it and keep their default weight. |
+| `size` | Scale factor relative to the base glyph outline. `1` keeps the base size; other values synthesize scaled glyph variants and advances. Works on static and variable bases. Line height remains CSS-controlled. |
 | `position` | GPOS single-adjustment placement in font units: `{ x?, y?, advance? }`. Positive `y` moves up. Written into the font's `kern` feature and applied to the styled glyph variants. |
 
 Types:

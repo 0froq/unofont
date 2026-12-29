@@ -11,6 +11,12 @@ export interface PresetMarkdownOptions {
   strongColor?: ColorValue
   /** Weight for `**bold**` and `__bold__` spans. Static bases keep their default weight. @default 700 */
   strongWeight?: number
+  /** Relative glyph size per Markdown role. 1 keeps the base size. @default none */
+  sizes?: {
+    heading?: number
+    strong?: number
+    code?: number
+  }
   /** Inline code color. @default 'mdCode' */
   codeColor?: ColorValue
   /** Link text color. @default 'mdLink' */
@@ -204,6 +210,9 @@ export function presetMarkdown(options: PresetMarkdownOptions = {}): Preset {
   const strong = options.strongColor ?? 'mdStrong'
   const headingWeight = options.headingWeight ?? 700
   const strongWeight = options.strongWeight ?? 700
+  const headingSize = options.sizes?.heading
+  const strongSize = options.sizes?.strong
+  const codeSize = options.sizes?.code
   const code = options.codeColor ?? 'mdCode'
   const link = options.linkColor ?? 'mdLink'
   const priority = options.priority
@@ -229,8 +238,8 @@ export function presetMarkdown(options: PresetMarkdownOptions = {}): Preset {
         prefix: h,
         tail: PRINTABLE_ASCII,
         lineStart: true,
-        style: { color: heading, weight: headingWeight },
-        prefixStyle: { color: heading },
+        style: { color: heading, weight: headingWeight, ...(headingSize !== undefined ? { size: headingSize } : {}) },
+        prefixStyle: { color: heading, ...(headingSize !== undefined ? { size: headingSize } : {}) },
         priority,
         name: `markdown:${h}heading`,
       }
@@ -244,7 +253,7 @@ export function presetMarkdown(options: PresetMarkdownOptions = {}): Preset {
   if (options.horizontalRule !== false) rules.push(line('---'))
   if (options.inlineCode !== false) {
     const span: SpanRule = {
-      type: 'span', start: '`', end: '`', style: { color: code }, delimiterStyle: dim, content, priority, name: 'markdown:`code`',
+      type: 'span', start: '`', end: '`', style: { color: code, ...(codeSize !== undefined ? { size: codeSize } : {}) }, delimiterStyle: dim, content, priority, name: 'markdown:`code`',
     }
     rules.push(span)
   }
@@ -254,7 +263,7 @@ export function presetMarkdown(options: PresetMarkdownOptions = {}): Preset {
         type: 'span',
         start: delimiter,
         end: delimiter,
-        style: { color: strong, weight: strongWeight },
+        style: { color: strong, weight: strongWeight, ...(strongSize !== undefined ? { size: strongSize } : {}) },
         delimiterStyle: dim,
         content,
         priority,

@@ -19,7 +19,7 @@ export const presetPlaygrounds: Record<string, PresetPlaygroundDef> = {
   'markdown': {
     factory: 'presetMarkdown',
     base: 'geist',
-    options: { theme: 'lig-paper' },
+    options: { theme: 'lig-paper', sizes: { heading: 1.25, strong: 1.05, code: 0.9 } },
     text: '# Release notes\n## Highlights\n**Bold** and __also bold__ with `pnpm install` and [setup guide](https://example.com/setup).',
   },
   'number-groups': {

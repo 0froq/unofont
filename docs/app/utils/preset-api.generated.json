@@ -106,6 +106,13 @@
         "description": "Weight for `**bold**` and `__bold__` spans. Static bases keep their default weight."
       },
       {
+        "name": "sizes",
+        "type": "{ heading?: number strong?: number code?: number }",
+        "optional": true,
+        "default": "none",
+        "description": "Relative glyph size per Markdown role. 1 keeps the base size."
+      },
+      {
         "name": "codeColor",
         "type": "ColorValue",
         "optional": true,
