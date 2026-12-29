@@ -71,67 +71,11 @@
     "factory": "presetMarkdown",
     "options": [
       {
-        "name": "markerColor",
-        "type": "ColorValue",
-        "optional": true,
-        "default": "'mdMarker'",
-        "description": "Syntax marker and delimiter color."
-      },
-      {
-        "name": "headingColor",
-        "type": "ColorValue",
-        "optional": true,
-        "default": "'mdHeading'",
-        "description": "Heading marker and text color."
-      },
-      {
-        "name": "headingWeight",
-        "type": "number",
-        "optional": true,
-        "default": "700",
-        "description": "Weight from the base font's `wght` axis for heading lines. Static bases keep their default weight."
-      },
-      {
-        "name": "strongColor",
-        "type": "ColorValue",
-        "optional": true,
-        "default": "'mdStrong'",
-        "description": "Bold span interior color."
-      },
-      {
-        "name": "strongWeight",
-        "type": "number",
-        "optional": true,
-        "default": "700",
-        "description": "Weight for `**bold**` and `__bold__` spans. Static bases keep their default weight."
-      },
-      {
-        "name": "sizes",
-        "type": "{ heading?: number strong?: number code?: number }",
+        "name": "colors",
+        "type": "PresetMarkdownColors",
         "optional": true,
         "default": "none",
-        "description": "Relative glyph size per Markdown role. 1 keeps the base size."
-      },
-      {
-        "name": "codeColor",
-        "type": "ColorValue",
-        "optional": true,
-        "default": "'mdCode'",
-        "description": "Inline code color."
-      },
-      {
-        "name": "linkColor",
-        "type": "ColorValue",
-        "optional": true,
-        "default": "'mdLink'",
-        "description": "Link text color."
-      },
-      {
-        "name": "content",
-        "type": "string",
-        "optional": true,
-        "default": "printable ASCII",
-        "description": "Characters allowed inside inline code, strong and link spans."
+        "description": "Per-role colors. Explicit colors override theme-derived colors."
       },
       {
         "name": "theme",
@@ -141,53 +85,25 @@
         "description": "Shiki/TextMate theme object, `{ light, dark }` pair, or a built-in LiG name."
       },
       {
-        "name": "headings",
-        "type": "boolean",
+        "name": "features",
+        "type": "PresetMarkdownFeatures",
         "optional": true,
-        "default": "true",
-        "description": "Style heading lines."
+        "default": "all enabled",
+        "description": "Syntax feature switches."
       },
       {
-        "name": "blockquote",
-        "type": "boolean",
+        "name": "sizes",
+        "type": "PresetMarkdownSizes",
         "optional": true,
-        "default": "true",
-        "description": "Style block quotes."
+        "default": "none",
+        "description": "Relative glyph size per Markdown role. 1 keeps the base size."
       },
       {
-        "name": "lists",
-        "type": "boolean",
+        "name": "weights",
+        "type": "PresetMarkdownWeights",
         "optional": true,
-        "default": "true",
-        "description": "Style list markers."
-      },
-      {
-        "name": "inlineCode",
-        "type": "boolean",
-        "optional": true,
-        "default": "true",
-        "description": "Style inline code spans."
-      },
-      {
-        "name": "emphasis",
-        "type": "boolean",
-        "optional": true,
-        "default": "true",
-        "description": "Style emphasis spans."
-      },
-      {
-        "name": "links",
-        "type": "boolean",
-        "optional": true,
-        "default": "true",
-        "description": "Style link text."
-      },
-      {
-        "name": "horizontalRule",
-        "type": "boolean",
-        "optional": true,
-        "default": "true",
-        "description": "Style horizontal rules."
+        "default": "heading 700, strong 700",
+        "description": "Relative glyph weights per Markdown role."
       }
     ]
   },

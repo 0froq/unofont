@@ -56,10 +56,17 @@ interface RawUnderline {
   color?: ColorValue
 }
 
+interface RawStrike {
+  color?: ColorValue
+}
+
 interface ResolvedStyle {
   color?: ResolvedRgba
   underline?: {
     style: 'straight' | 'wavy'
+    color?: ResolvedRgba
+  }
+  strike?: {
     color?: ResolvedRgba
   }
   weight?: number
@@ -229,10 +236,19 @@ function normalizeUnderline(style: TextStyle): RawUnderline | undefined {
   return undefined
 }
 
+function normalizeStrike(style: TextStyle): RawStrike | undefined {
+  const value = style.strike
+  if (!value) return undefined
+  if (value === true) return {}
+  if (typeof value === 'object' && 'color' in value) return { color: value.color }
+  return {}
+}
+
 function resolveStyle(style: TextStyle | undefined, themeColors: ThemeContext): ResolvedStyle | undefined {
   if (!style) return undefined
   const color = style.color ? resolveColor(style.color, themeColors) : undefined
   const rawUnderline = normalizeUnderline(style)
+  const rawStrike = normalizeStrike(style)
   let weight: number | undefined
   if (style.weight !== undefined) {
     if (!Number.isFinite(style.weight) || style.weight < 1 || style.weight > 1000) {
@@ -259,15 +275,21 @@ function resolveStyle(style: TextStyle | undefined, themeColors: ThemeContext): 
     }
     position = { x: Math.round(x), y: Math.round(y), advance: Math.round(advance) }
   }
-  if (!color && !rawUnderline && weight === undefined && size === undefined && !position) return undefined
+  if (!color && !rawUnderline && !rawStrike && weight === undefined && size === undefined && !position) return undefined
   let underline: ResolvedStyle['underline']
   if (rawUnderline) {
     const ulColor = rawUnderline.color ? resolveColor(rawUnderline.color, themeColors) : color
     underline = { style: rawUnderline.style, color: ulColor }
   }
+  let strike: ResolvedStyle['strike']
+  if (rawStrike) {
+    const strikeColor = rawStrike.color ? resolveColor(rawStrike.color, themeColors) : color
+    strike = { color: strikeColor }
+  }
   return {
     color,
     underline,
+    strike,
     ...(weight !== undefined ? { weight } : {}),
     ...(size !== undefined ? { size } : {}),
     ...(position ? { position } : {}),
@@ -275,11 +297,15 @@ function resolveStyle(style: TextStyle | undefined, themeColors: ThemeContext): 
 }
 
 function styleHasContent(style: TextStyle | undefined): boolean {
-  return !!style && (!!style.color || !!style.underline || style.weight !== undefined || style.size !== undefined || !!style.position)
+  return !!style && (!!style.color || !!style.underline || !!style.strike || style.weight !== undefined || style.size !== undefined || !!style.position)
 }
 
 function positionKey(position: ResolvedStyle['position']): string {
   return position ? `${position.x},${position.y},${position.advance}` : ''
+}
+
+function strikeKey(strike: ResolvedStyle['strike']): string {
+  return strike ? strike.color?.key ?? 'foreground' : ''
 }
 
 function codePointsWithGids(text: string, cmap: Map<number, number>, where: string): number[] {
@@ -323,6 +349,17 @@ function buildUnderlineContours(kind: 'straight' | 'wavy', advance: number, unit
   return [[...top, ...bottom]]
 }
 
+function buildStrikeContours(advance: number, unitsPerEm: number): [number, number][][] {
+  const yBase = Math.round(unitsPerEm * 0.3)
+  const thickness = Math.max(12, Math.round(unitsPerEm * 0.06))
+  return [[
+    [0, yBase],
+    [advance, yBase],
+    [advance, yBase + thickness],
+    [0, yBase + thickness],
+  ]]
+}
+
 class PlanBuilder {
   plan: CompilePlan = {
     single_lookups: [],
@@ -340,6 +377,7 @@ class PlanBuilder {
   private gposAdjustments = new Map<number, { x: number, y: number, advance: number }>()
   private variantCache = new Map<string, number>()
   private underlineShapeCache = new Map<string, number>()
+  private strikeShapeCache = new Map<string, number>()
   private weightCache = new Map<string, number>()
   private scaleCache = new Map<string, number>()
   private scaleCounter = 0
@@ -351,6 +389,7 @@ class PlanBuilder {
   private ligatureLookup = new Map<FeatureTag, number>()
   private variantCounter = 0
   private underlineCounter = 0
+  private strikeCounter = 0
   private weightCounter = 0
   private compositeCounter = 0
 
@@ -474,6 +513,21 @@ class PlanBuilder {
     return gid
   }
 
+  ensureStrikeShape(advance: number, originGid: number): number {
+    const cached = this.strikeShapeCache.get(String(advance))
+    if (cached !== undefined) return cached
+    const contours = buildStrikeContours(advance, this.info.units_per_em)
+    const gid = this.addGlyph({
+      name: `u.st.${advance}.${this.strikeCounter++}`,
+      advance,
+      lsb: 0,
+      contours,
+      origin: originGid,
+    })
+    this.strikeShapeCache.set(String(advance), gid)
+    return gid
+  }
+
   ensureWeightGlyph(baseGid: number, weight: number): number {
     const axis = this.info.axes?.find(axis => axis.tag === 'wght')
     if (!axis) return baseGid
@@ -534,6 +588,7 @@ class PlanBuilder {
       baseGid,
       style.color?.key ?? '',
       style.underline ? `${style.underline.style}:${style.underline.color?.key ?? ''}` : '',
+      strikeKey(style.strike),
       style.weight ?? '',
       style.size ?? '',
       positionKey(style.position),
@@ -553,6 +608,11 @@ class PlanBuilder {
     if (style.underline) {
       const shape = this.ensureUnderlineShape(advance, style.underline.style, baseGid)
       const paletteIndex = style.underline.color ? this.ensureColor(style.underline.color) : FOREGROUND
+      layers.push([shape, paletteIndex])
+    }
+    if (style.strike) {
+      const shape = this.ensureStrikeShape(advance, baseGid)
+      const paletteIndex = style.strike.color ? this.ensureColor(style.strike.color) : FOREGROUND
       layers.push([shape, paletteIndex])
     }
     const gid = this.addGlyph({
@@ -593,6 +653,7 @@ class PlanBuilder {
       transform.map(value => Math.round(value * 1e6) / 1e6).join(','),
       style?.color?.key ?? '',
       style?.underline ? `${style.underline.style}:${style.underline.color?.key ?? ''}` : '',
+      strikeKey(style?.strike),
       style?.weight ?? '',
       style?.size ?? '',
       positionKey(style?.position),
@@ -618,12 +679,17 @@ class PlanBuilder {
     })
 
     let gid = outlineGid
-    if (style && (style.color || style.underline)) {
+    if (style && (style.color || style.underline || style.strike)) {
       const layers: [number, number][] = []
       layers.push([outlineGid, style.color ? this.ensureColor(style.color) : FOREGROUND])
       if (style.underline) {
         const shape = this.ensureUnderlineShape(advance, style.underline.style, baseGid)
         const paletteIndex = style.underline.color ? this.ensureColor(style.underline.color) : FOREGROUND
+        layers.push([shape, paletteIndex])
+      }
+      if (style.strike) {
+        const shape = this.ensureStrikeShape(advance, baseGid)
+        const paletteIndex = style.strike.color ? this.ensureColor(style.strike.color) : FOREGROUND
         layers.push([shape, paletteIndex])
       }
       gid = this.addGlyph({
@@ -752,6 +818,7 @@ class PlanBuilder {
       baseGid,
       style?.color?.key ?? '',
       style?.underline ? `${style.underline.style}:${style.underline.color?.key ?? ''}` : '',
+      strikeKey(style?.strike),
       style?.weight ?? '',
       style?.size ?? '',
       role,
@@ -768,6 +835,11 @@ class PlanBuilder {
     if (style?.underline) {
       const shape = this.ensureUnderlineShape(advance, style.underline.style, originGid)
       const paletteIndex = style.underline.color ? this.ensureColor(style.underline.color) : FOREGROUND
+      layers.push([shape, paletteIndex])
+    }
+    if (style?.strike) {
+      const shape = this.ensureStrikeShape(advance, originGid)
+      const paletteIndex = style.strike.color ? this.ensureColor(style.strike.color) : FOREGROUND
       layers.push([shape, paletteIndex])
     }
     const gid = this.addGlyph({
@@ -1316,6 +1388,7 @@ function mergeTextStyle(base: TextStyle | undefined, next: TextStyle): TextStyle
     ...base,
     ...next,
     underline: next.underline !== undefined ? next.underline : base?.underline,
+    strike: next.strike !== undefined ? next.strike : base?.strike,
   }
 }
 
@@ -2016,7 +2089,9 @@ function applyStructuralRules(
       const label = rule.name ?? `prefix "${rule.prefix}"`
       if (!rule.prefix) throw new Error(`rule ${label}: prefix must not be empty`)
       const preGids = codePointsWithGids(rule.prefix, cmap, `rule ${label} prefix`)
-      const tailGlyphs = charsToGlyphs(rule.tail ? Array.from(rule.tail) : DEFAULT_TAIL, cmap)
+      const tailGlyphs = rule.tail === true
+        ? ctx.allGlyphs.filter(gid => !ctx.lineBreakGlyphs.includes(gid))
+        : charsToGlyphs(rule.tail ? Array.from(rule.tail) : DEFAULT_TAIL, cmap)
       const tailStartGlyphs = rule.tailStart ? charsToGlyphs(Array.from(rule.tailStart), cmap) : tailGlyphs
       if (!tailGlyphs.length || !tailStartGlyphs.length) continue
       const style = resolveStyle(rule.style, ctx.themeColors)

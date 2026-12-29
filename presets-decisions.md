@@ -59,6 +59,13 @@ evidence: current TextStyle has color, underline, weight and position only; no s
 decision: Add core `style.size` as a relative scale factor that synthesizes scaled glyph outlines and advances, and expose optional `presetMarkdown` `sizes: { heading, strong, code }`. Do not expose indentation because only line-start prefix advance is possible and wrapped-line indentation is CSS-controlled. Strikethrough is a separate Markdown feature and needs its own core strike decoration capability.
 
 ## S3  What core capability should render Markdown strikethrough?
-status: open
+status: settled
 edges: raised-by->S2
 evidence: core TextStyle currently has `underline` only; Markdown `~~text~~` is parsed by `presetMarkdown` but has no line-through layer; a strike line can be drawn as a glyph layer akin to underline.
+decision: Add core `style.strike` (`boolean | { color }`) rendering a horizontal strike layer, and keep `strikethrough` as its own `presetMarkdown.features` switch with a `~~` span rule.
+
+## S4  How should Markdown spans and headings allow non-ASCII text such as Chinese?
+status: settled
+edges: raised-by->S1
+evidence: presetMarkdown previously restricted span `content` to printable ASCII and heading prefix `tail` to printable ASCII; core span without `content` already defaults to every mapped glyph; core prefix `tail` only accepted a character string; Chinese glyphs exist only in fonts whose cmap includes them.
+decision: Remove the public `content` option and leave Markdown span content unset so every mapped glyph in the base font (including Chinese) is eligible. Extend core prefix `tail` to accept `true` meaning every mapped glyph except line breaks, and use it for Markdown headings. Note: this can synthesize many carrier glyphs for large base fonts.

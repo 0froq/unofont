@@ -59,7 +59,7 @@ describe('preset rule generation', () => {
     expect(headings.map(r => r.prefix)).toEqual(['# ', '## ', '### ', '#### ', '##### ', '###### ', '> '].slice(0, 6))
     expect(headings.every(r => r.lineStart === true)).toBe(true)
     const spans = rules.filter(r => r.type === 'span') as SpanRule[]
-    expect(spans.map(r => r.start)).toEqual(['`', '**', '__', '['])
+    expect(spans.map(r => r.start)).toEqual(['`', '**', '__', '~~', '['])
     expect(spans.find(r => r.start === '[')?.end).toBe(']')
     expect(spans.filter(r => r.start === '**' || r.start === '__').every(r => r.style?.color === 'mdStrong')).toBe(true)
   })

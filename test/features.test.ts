@@ -187,17 +187,33 @@ describe('markdown Shiki theme colors', () => {
     const colors = single.theme?.colors as Record<string, { light: string, dark: string }>
     expect(colors.mdHeading.light).toBe('#005cc5')
     expect(colors.mdHeading.dark).toBe('#005cc5')
-    const custom = presetMarkdown({ headingColor: '#112233' })
+    const custom = presetMarkdown({ colors: { heading: '#112233' } })
     const headingRule = (custom.rules ?? []).find(rule => rule.type === 'prefix' && rule.name?.includes('# ')) as { prefixStyle?: { color?: string } } | undefined
     expect(headingRule?.prefixStyle?.color).toBe('#112233')
   })
 })
 
+describe('markdown syntax helpers', () => {
+  it('renders strikethrough and allows non-ASCII span content', async () => {
+    const result = await buildFont(resolveConfig({ base: baseFont, presets: [presetMarkdown()] }), { skipWoff2: true })
+    expect(result.plan.new_glyphs.some(glyph => glyph.name.startsWith('u.st.'))).toBe(true)
+    const tmp = resolve('/tmp', `unofont-md-${process.pid}-${Math.random().toString(36).slice(2)}.ttf`)
+    writeFileSync(tmp, result.ttf)
+    try {
+      expect(shape(tmp, '~~no~~').names.every(name => name.startsWith('u.'))).toBe(true)
+      expect(shape(tmp, '**café**').names.every(name => name.startsWith('u.'))).toBe(true)
+    }
+    finally {
+      rmSync(tmp, { force: true })
+    }
+  })
+})
+
 describe('span size guard', () => {
-  it('gives built-in spans bounded content sets', () => {
+  it('leaves built-in spans open to every mapped glyph, including non-ASCII text', () => {
     const spans = presetMarkdown().rules?.filter(rule => rule.type === 'span') ?? []
-    expect(spans.length).toBe(4)
-    for (const span of spans) expect(span.type === 'span' && span.content?.length).toBeGreaterThan(0)
+    expect(spans.length).toBe(5)
+    for (const span of spans) expect(span.type === 'span' && span.content).toBeUndefined()
   })
 
   it('warns for an unbounded span on a large cmap', async () => {

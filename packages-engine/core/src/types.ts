@@ -39,10 +39,17 @@ export interface UnderlineStyle {
   color?: ColorValue
 }
 
+export interface StrikeStyle {
+  /** Theme token, hex color, or light/dark pair. Defaults to text color or style.color. */
+  color?: ColorValue
+}
+
 export interface TextStyle {
   /** Theme token, hex color, or light/dark pair. */
   color?: ColorValue
   underline?: boolean | UnderlineKind | UnderlineStyle
+  /** Horizontal strike-through layer. Defaults to the current text color. */
+  strike?: boolean | StrikeStyle
   /** Target weight from the base font's wght axis. Requires a variable base with a wght axis. */
   weight?: number
   /** Scale factor relative to the base glyph outline. 1 keeps the base size; values above or below 1 synthesize scaled glyphs. */
@@ -162,8 +169,8 @@ export interface KeycapStyle {
 export interface PrefixRule {
   type: 'prefix'
   prefix: string
-  /** Allowed tail characters. Default: letters, digits, `_`, `-`. */
-  tail?: string
+  /** Allowed tail characters. Default: letters, digits, `_`, `-`. `true` allows every mapped glyph except line breaks. */
+  tail?: string | true
   /** Allowed first tail character. Default: same as `tail`. */
   tailStart?: string
   /** Require at least one tail character (default true). */

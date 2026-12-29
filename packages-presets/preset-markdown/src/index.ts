@@ -1,30 +1,19 @@
 import type { ColorValue, FeatureTag, Preset, PrefixRule, Rule, SpanRule, TextStyle, Theme, WordRule } from '@unofont/core'
 
-export interface PresetMarkdownOptions {
+export interface PresetMarkdownColors {
   /** Syntax marker and delimiter color. @default 'mdMarker' */
-  markerColor?: ColorValue
+  marker?: ColorValue
   /** Heading marker and text color. @default 'mdHeading' */
-  headingColor?: ColorValue
-  /** Weight from the base font's `wght` axis for heading lines. Static bases keep their default weight. @default 700 */
-  headingWeight?: number
+  heading?: ColorValue
   /** Bold span interior color. @default 'mdStrong' */
-  strongColor?: ColorValue
-  /** Weight for `**bold**` and `__bold__` spans. Static bases keep their default weight. @default 700 */
-  strongWeight?: number
-  /** Relative glyph size per Markdown role. 1 keeps the base size. @default none */
-  sizes?: {
-    heading?: number
-    strong?: number
-    code?: number
-  }
+  strong?: ColorValue
   /** Inline code color. @default 'mdCode' */
-  codeColor?: ColorValue
+  code?: ColorValue
   /** Link text color. @default 'mdLink' */
-  linkColor?: ColorValue
-  /** Characters allowed inside inline code, strong and link spans. @default printable ASCII */
-  content?: string
-  /** Shiki/TextMate theme object, `{ light, dark }` pair, or a built-in LiG name. @default none */
-  theme?: MarkdownThemeInput
+  link?: ColorValue
+}
+
+export interface PresetMarkdownFeatures {
   /** Style heading lines. @default true */
   headings?: boolean
   /** Style block quotes. @default true */
@@ -33,18 +22,42 @@ export interface PresetMarkdownOptions {
   lists?: boolean
   /** Style inline code spans. @default true */
   inlineCode?: boolean
-  /** Style emphasis spans. @default true */
+  /** Style broad emphasis spans (`**` and `__`). @default true */
   emphasis?: boolean
+  /** Style strikethrough spans (`~~`). @default true */
+  strikethrough?: boolean
   /** Style link text. @default true */
   links?: boolean
   /** Style horizontal rules. @default true */
   horizontalRule?: boolean
+}
+
+export interface PresetMarkdownSizes {
+  heading?: number
+  strong?: number
+  code?: number
+}
+
+export interface PresetMarkdownWeights {
+  heading?: number
+  strong?: number
+}
+
+export interface PresetMarkdownOptions {
+  /** Per-role colors. Explicit colors override theme-derived colors. */
+  colors?: PresetMarkdownColors
+  /** Shiki/TextMate theme object, `{ light, dark }` pair, or a built-in LiG name. @default none */
+  theme?: MarkdownThemeInput
+  /** Syntax feature switches. @default all enabled */
+  features?: PresetMarkdownFeatures
+  /** Relative glyph size per Markdown role. 1 keeps the base size. @default none */
+  sizes?: PresetMarkdownSizes
+  /** Relative glyph weights per Markdown role. @default heading 700, strong 700 */
+  weights?: PresetMarkdownWeights
   /** OpenType feature tag. @default 'calt' */
   feature?: FeatureTag
   priority?: number
 }
-
-const PRINTABLE_ASCII = Array.from({ length: 95 }, (_, index) => String.fromCharCode(32 + index)).join('')
 
 export interface ShikiThemeToken {
   name?: string
@@ -205,18 +218,18 @@ function deriveMarkdownThemeColors(input: MarkdownThemeInput | undefined): Parti
 }
 
 export function presetMarkdown(options: PresetMarkdownOptions = {}): Preset {
-  const marker = options.markerColor ?? 'mdMarker'
-  const heading = options.headingColor ?? 'mdHeading'
-  const strong = options.strongColor ?? 'mdStrong'
-  const headingWeight = options.headingWeight ?? 700
-  const strongWeight = options.strongWeight ?? 700
+  const marker = options.colors?.marker ?? 'mdMarker'
+  const heading = options.colors?.heading ?? 'mdHeading'
+  const strong = options.colors?.strong ?? 'mdStrong'
+  const code = options.colors?.code ?? 'mdCode'
+  const link = options.colors?.link ?? 'mdLink'
+  const headingWeight = options.weights?.heading ?? 700
+  const strongWeight = options.weights?.strong ?? 700
   const headingSize = options.sizes?.heading
   const strongSize = options.sizes?.strong
   const codeSize = options.sizes?.code
-  const code = options.codeColor ?? 'mdCode'
-  const link = options.linkColor ?? 'mdLink'
   const priority = options.priority
-  const content = options.content ?? PRINTABLE_ASCII
+  const features = options.features ?? {}
   const theme: Theme = {
     colors: {
       ...DEFAULT_MARKDOWN_COLORS,
@@ -231,12 +244,12 @@ export function presetMarkdown(options: PresetMarkdownOptions = {}): Preset {
   const plain = (pattern: string, style: TextStyle = dim): WordRule => ({
     type: 'word', pattern, style, priority, name: `markdown:${pattern}`,
   })
-  if (options.headings !== false) {
+  if (features.headings !== false) {
     for (const h of ['# ', '## ', '### ', '#### ', '##### ', '###### ']) {
       const rule: PrefixRule = {
         type: 'prefix',
         prefix: h,
-        tail: PRINTABLE_ASCII,
+        tail: true,
         lineStart: true,
         style: { color: heading, weight: headingWeight, ...(headingSize !== undefined ? { size: headingSize } : {}) },
         prefixStyle: { color: heading, ...(headingSize !== undefined ? { size: headingSize } : {}) },
@@ -246,18 +259,18 @@ export function presetMarkdown(options: PresetMarkdownOptions = {}): Preset {
       rules.push(rule)
     }
   }
-  if (options.blockquote !== false) rules.push(line('> '))
-  if (options.lists !== false) {
+  if (features.blockquote !== false) rules.push(line('> '))
+  if (features.lists !== false) {
     rules.push(line('- '), line('* '), line('+ '))
   }
-  if (options.horizontalRule !== false) rules.push(line('---'))
-  if (options.inlineCode !== false) {
+  if (features.horizontalRule !== false) rules.push(line('---'))
+  if (features.inlineCode !== false) {
     const span: SpanRule = {
-      type: 'span', start: '`', end: '`', style: { color: code, ...(codeSize !== undefined ? { size: codeSize } : {}) }, delimiterStyle: dim, content, priority, name: 'markdown:`code`',
+      type: 'span', start: '`', end: '`', style: { color: code, ...(codeSize !== undefined ? { size: codeSize } : {}) }, delimiterStyle: dim, priority, name: 'markdown:`code`',
     }
     rules.push(span)
   }
-  if (options.emphasis !== false) {
+  if (features.emphasis !== false) {
     for (const delimiter of ['**', '__']) {
       const span: SpanRule = {
         type: 'span',
@@ -265,18 +278,27 @@ export function presetMarkdown(options: PresetMarkdownOptions = {}): Preset {
         end: delimiter,
         style: { color: strong, weight: strongWeight, ...(strongSize !== undefined ? { size: strongSize } : {}) },
         delimiterStyle: dim,
-        content,
         priority,
         name: `markdown:${delimiter}strong`,
       }
       rules.push(span)
     }
-    rules.push(plain('~~'))
   }
-  if (options.links !== false) {
-    // [text](url): dim the brackets, color the text between [ and ](
+  if (features.strikethrough !== false) {
+    const span: SpanRule = {
+      type: 'span',
+      start: '~~',
+      end: '~~',
+      style: { strike: true },
+      delimiterStyle: dim,
+      priority,
+      name: 'markdown:~~strike~~',
+    }
+    rules.push(span)
+  }
+  if (features.links !== false) {
     const text: SpanRule = {
-      type: 'span', start: '[', end: ']', style: { color: link }, delimiterStyle: dim, content, priority, name: 'markdown:[text]',
+      type: 'span', start: '[', end: ']', style: { color: link }, delimiterStyle: dim, priority, name: 'markdown:[text]',
     }
     rules.push(text)
     rules.push(plain(']('))

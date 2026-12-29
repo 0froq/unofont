@@ -75,7 +75,7 @@ export default defineConfig({
 })
 ```
 
-Explicit options such as `headingColor`, `strongColor`, `codeColor`, `linkColor` and `markerColor` override theme-derived tokens.
+Explicit colors are passed under `colors` (`heading`, `strong`, `code`, `link`, `marker`) and override theme-derived tokens. `features` toggles syntax groups and `strikethrough` is its own feature. `sizes` controls relative glyph size per role.
 
 ## Number groups
 
