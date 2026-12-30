@@ -83,6 +83,12 @@ evidence: current presetTemplateVars exposes flat doubleBrace, dollarBrace, brac
 decision: Rename the package/export to `presetTemplates` and use grouped options: `colors: { variable, delimiter }`, `features: { doubleBrace, dollarBrace, brace, printf, dollar }`, `charset` using the shared CharsetInput convention (default U+0020-007E), plus `feature`/`priority`. Remove `mention` and `content`; keep the printf token list fixed.
 
 ## T2  What should template sample/example rendering do?
-status: open
+status: dropped
 edges: raised-by->T1
 evidence: user proposed rendering a sample instance for template placeholders such as time placeholders above or in some display form; current preset only styles literal template syntax; no sample-value or date/time resolution exists in core or preset.
+
+## T3  Template sample rendering is out of scope
+status: settled
+edges: supersedes->T2, raised-by->T1
+evidence: user decided the template sample/example rendering feature is not necessary and should not be built.
+decision: Do not add sample-value or example rendering to presetTemplates or core; presetTemplates stays syntax styling only.
