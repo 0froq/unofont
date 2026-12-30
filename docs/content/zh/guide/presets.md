@@ -75,7 +75,7 @@ export default defineConfig({
 })
 ```
 
-`headingColor`、`strongColor`、`codeColor`、`linkColor` 和 `markerColor` 等显式选项会覆盖从主题推导出的 token。
+显式颜色通过 `colors`（`heading`、`strong`、`code`、`link`、`marker`）传入并覆盖主题推导的 token。`features` 分组开关语法，`strikethrough` 是独立特性；`sizes` 控制各角色的相对字号。`charset` 控制 span 和标题行允许出现的字符，默认 `U+0020-007E`，支持字面字符串、`{ chars, ranges }`，或用 `{ all: true }` 允许所有 mapped glyph。
 
 ## 数字分组
 
