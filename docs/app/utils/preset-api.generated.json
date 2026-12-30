@@ -85,6 +85,13 @@
         "description": "Shiki/TextMate theme object, `{ light, dark }` pair, or a built-in LiG name."
       },
       {
+        "name": "charset",
+        "type": "MarkdownCharsetInput",
+        "optional": true,
+        "default": "none",
+        "description": "Characters allowed inside Markdown spans and heading lines. Default: U+0020-007E."
+      },
+      {
         "name": "features",
         "type": "PresetMarkdownFeatures",
         "optional": true,

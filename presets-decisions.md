@@ -69,3 +69,9 @@ status: settled
 edges: raised-by->S1
 evidence: presetMarkdown previously restricted span `content` to printable ASCII and heading prefix `tail` to printable ASCII; core span without `content` already defaults to every mapped glyph; core prefix `tail` only accepted a character string; Chinese glyphs exist only in fonts whose cmap includes them.
 decision: Remove the public `content` option and leave Markdown span content unset so every mapped glyph in the base font (including Chinese) is eligible. Extend core prefix `tail` to accept `true` meaning every mapped glyph except line breaks, and use it for Markdown headings. Note: this can synthesize many carrier glyphs for large base fonts.
+
+## S5  How should Markdown expose a character set for spans and heading lines?
+status: settled
+edges: raised-by->S4
+evidence: removing `content` and using all mapped glyphs made Geist Markdown compile about 10k new glyphs and slowed docs build; core SpanRule.content and PrefixRule.tail currently accept literal character strings, and core now allows `tail: true` for all mapped glyphs except line breaks; earlier D1 excluded automatic template/source scanning.
+decision: Expose `presetMarkdown.charset`: literal string, `{ chars?, ranges?, all? }`; ranges use U+XXXX or U+XXXX-U+YYYY. Default is `U+0020-007E` (small default). `all: true` opts into every mapped glyph. The resolved set applies to Markdown span content and heading line tail. Explicit chars/ranges can carry CJK or actual app-used characters; automatic source scanning remains out of scope.

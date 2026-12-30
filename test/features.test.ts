@@ -195,7 +195,7 @@ describe('markdown Shiki theme colors', () => {
 
 describe('markdown syntax helpers', () => {
   it('renders strikethrough and allows non-ASCII span content', async () => {
-    const result = await buildFont(resolveConfig({ base: baseFont, presets: [presetMarkdown()] }), { skipWoff2: true })
+    const result = await buildFont(resolveConfig({ base: baseFont, presets: [presetMarkdown({ charset: { ranges: ['U+0020-007E', 'U+00A0-00FF'] } })] }), { skipWoff2: true })
     expect(result.plan.new_glyphs.some(glyph => glyph.name.startsWith('u.st.'))).toBe(true)
     const tmp = resolve('/tmp', `unofont-md-${process.pid}-${Math.random().toString(36).slice(2)}.ttf`)
     writeFileSync(tmp, result.ttf)
@@ -210,10 +210,24 @@ describe('markdown syntax helpers', () => {
 })
 
 describe('span size guard', () => {
-  it('leaves built-in spans open to every mapped glyph, including non-ASCII text', () => {
+  it('uses a bounded default charset and accepts explicit ranges, chars and all', () => {
     const spans = presetMarkdown().rules?.filter(rule => rule.type === 'span') ?? []
     expect(spans.length).toBe(5)
-    for (const span of spans) expect(span.type === 'span' && span.content).toBeUndefined()
+    for (const span of spans) expect(span.type === 'span' && span.content?.length).toBe(95)
+
+    const cjk = presetMarkdown({ charset: { ranges: ['U+0020-007E', 'U+4E00-9FFF'], chars: '。' } })
+    const cjkSpan = cjk.rules?.find(rule => rule.type === 'span') as { content?: string } | undefined
+    expect(cjkSpan?.content).toContain('中')
+    expect(cjkSpan?.content).toContain('。')
+
+    const literal = presetMarkdown({ charset: 'abc中文' })
+    const literalSpan = literal.rules?.find(rule => rule.type === 'span') as { content?: string } | undefined
+    expect(literalSpan?.content).toBe('abc中文')
+
+    const all = presetMarkdown({ charset: { all: true } })
+    const allSpan = all.rules?.find(rule => rule.type === 'span') as { content?: string } | undefined
+    expect(allSpan?.content).toBeUndefined()
+    expect(() => presetMarkdown({ charset: { ranges: ['bad'] } })).toThrow(/charset range/)
   })
 
   it('warns for an unbounded span on a large cmap', async () => {
