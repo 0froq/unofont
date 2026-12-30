@@ -172,7 +172,7 @@ export default defineConfig({
 ::preset-playground{preset="mentions"}
 ::
 
-`presetMentions` 给 `@mentions` 和 `#tags` 上色。左边界让 user@example.com 这样的邮箱保持普通。选项包括 `mentionColor`、`tagColor`、`mentionTail` 和 `tagTail`。见 [Web 应用文本](/guide/web-apps#提及)。
+`presetMentions` 给 `@mentions` 和 `#tags` 上色。左边界让 user@example.com 这样的邮箱保持普通。选项包括 `colors`、`features`、`chars` 和 `boundary`。见 [Web 应用文本](/guide/web-apps#提及)。
 
 ::preset-api{preset="mentions"}
 ::

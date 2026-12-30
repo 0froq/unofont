@@ -172,7 +172,7 @@ Corrections use ligature rules backed by composite glyphs. Copied text keeps the
 ::preset-playground{preset="mentions"}
 ::
 
-`presetMentions` colors `@mentions` and `#tags`. A left boundary keeps emails like user@example.com plain. Options cover `mentionColor`, `tagColor`, `mentionTail` and `tagTail`. See [Web app text](/guide/web-apps#mentions).
+`presetMentions` colors `@mentions` and `#tags`. A left boundary keeps emails like user@example.com plain. Options cover `colors`, `features`, `chars` and `boundary`. See [Web app text](/guide/web-apps#mentions).
 
 ::preset-api{preset="mentions"}
 ::

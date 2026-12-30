@@ -375,46 +375,25 @@
     "factory": "presetMentions",
     "options": [
       {
-        "name": "mentions",
-        "type": "boolean",
+        "name": "colors",
+        "type": "PresetMentionsColors",
         "optional": true,
-        "default": "true",
-        "description": "Match `@mentions`."
+        "default": "none",
+        "description": "Per-role colors. Explicit colors override theme-derived colors."
       },
       {
-        "name": "tags",
-        "type": "boolean",
+        "name": "features",
+        "type": "PresetMentionsFeatures",
         "optional": true,
-        "default": "true",
-        "description": "Match `#tags` and `#channels`."
+        "default": "all enabled",
+        "description": "Syntax feature switches."
       },
       {
-        "name": "mentionColor",
-        "type": "ColorValue",
+        "name": "chars",
+        "type": "PresetMentionsChars",
         "optional": true,
-        "default": "'mention'",
-        "description": "Mention color token, hex or light/dark pair."
-      },
-      {
-        "name": "tagColor",
-        "type": "ColorValue",
-        "optional": true,
-        "default": "'tag'",
-        "description": "Tag color token, hex or light/dark pair."
-      },
-      {
-        "name": "mentionTail",
-        "type": "string",
-        "optional": true,
-        "default": "letters, digits, `/`, `_`, `.` and `-`",
-        "description": "Characters allowed after `@`."
-      },
-      {
-        "name": "tagTail",
-        "type": "string",
-        "optional": true,
-        "default": "letters, digits, `_` and `-`",
-        "description": "Characters allowed after `#`."
+        "default": "none",
+        "description": "Allowed trailing character sets for mentions and tags."
       },
       {
         "name": "boundary",

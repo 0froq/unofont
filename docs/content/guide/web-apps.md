@@ -14,19 +14,19 @@ Write a comment like "Thanks @0froq, moving this to #design and pinging @unofont
 
 ```ts
 presetMentions({
-  mentionColor: 'mention',
-  tagColor: 'tag',
+  colors: { mention: 'mention', tag: 'tag' },
+  features: { mentions: true, tags: true },
 })
 ```
 
 | Option | Default | Description |
 | --- | --- | --- |
-| `mentions` | `true` | Match `@handle` tokens. |
-| `tags` | `true` | Match `#tag` and `#channel` tokens. |
-| `mentionColor` | `mention` | Mention color token, hex or light/dark pair. |
-| `tagColor` | `tag` | Tag color token, hex or light/dark pair. |
-| `mentionTail` | letters, digits, `/_.-` | Characters allowed after `@`. |
-| `tagTail` | letters, digits, `_-` | Characters allowed after `#`. |
+| `features.mentions` | `true` | Match `@handle` tokens. |
+| `features.tags` | `true` | Match `#tag` and `#channel` tokens. |
+| `colors.mention` | `mention` | Mention color token, hex or light/dark pair. |
+| `colors.tag` | `tag` | Tag color token, hex or light/dark pair. |
+| `chars.mention` | letters, digits, `/_.-` | Charset allowed after `@`. |
+| `chars.tag` | letters, digits, `_-` | Charset allowed after `#`. |
 | `boundary` | `'left'` | Reject matches after a word glyph, such as email addresses. |
 
 ## Hex colors

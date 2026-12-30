@@ -92,3 +92,9 @@ status: settled
 edges: supersedes->T2, raised-by->T1
 evidence: user decided the template sample/example rendering feature is not necessary and should not be built.
 decision: Do not add sample-value or example rendering to presetTemplates or core; presetTemplates stays syntax styling only.
+
+## U1  What should presetMentions v1 options be?
+status: settled
+edges: raised-by->T3
+evidence: current presetMentions exposes flat mentions, tags, mentionColor, tagColor, mentionTail, tagTail, boundary, feature and priority; rules are prefix rules for @ and # with default ASCII tails; docs describe color tokens mention/tag and left boundary skipping emails.
+decision: Group options as `colors: { mention, tag }`, `features: { mentions, tags }`, `chars: { mention?, tag? }` using shared CharsetInput (defaults letters/digits plus current punctuation), plus `boundary`, `feature` and `priority`. Prefixes @/# stay fixed; boundary defaults to left.

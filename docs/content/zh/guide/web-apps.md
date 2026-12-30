@@ -14,19 +14,19 @@ order: 17
 
 ```ts
 presetMentions({
-  mentionColor: 'mention',
-  tagColor: 'tag',
+  colors: { mention: 'mention', tag: 'tag' },
+  features: { mentions: true, tags: true },
 })
 ```
 
 | 选项 | 默认值 | 说明 |
 | --- | --- | --- |
-| `mentions` | `true` | 匹配 `@handle` 形式的提及。 |
-| `tags` | `true` | 匹配 `#tag` 和 `#channel` 形式的标签。 |
-| `mentionColor` | `mention` | 提及颜色 token、十六进制值或浅色/深色对。 |
-| `tagColor` | `tag` | 标签颜色 token、十六进制值或浅色/深色对。 |
-| `mentionTail` | 字母、数字、`/_.-` | `@` 之后允许的字符。 |
-| `tagTail` | 字母、数字、`_-` | `#` 之后允许的字符。 |
+| `features.mentions` | `true` | 匹配 `@handle` 形式的提及。 |
+| `features.tags` | `true` | 匹配 `#tag` 和 `#channel` 形式的标签。 |
+| `colors.mention` | `mention` | 提及颜色 token、十六进制值或浅色/深色对。 |
+| `colors.tag` | `tag` | 标签颜色 token、十六进制值或浅色/深色对。 |
+| `chars.mention` | 字母、数字、`/_.-` | `@` 之后允许的字符集。 |
+| `chars.tag` | 字母、数字、`_-` | `#` 之后允许的字符集。 |
 | `boundary` | `'left'` | 拒绝单词字形之后的匹配，例如邮箱地址。 |
 
 ## 十六进制颜色

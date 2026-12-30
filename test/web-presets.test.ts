@@ -72,6 +72,14 @@ describe('web app presets', () => {
     }
   })
 
+  it('accepts grouped mention options and custom charsets', () => {
+    const rules = presetMentions({ features: { tags: false }, chars: { mention: 'abc' } }).rules ?? []
+    expect(rules).toHaveLength(1)
+    expect(rules[0]).toMatchObject({ type: 'prefix', prefix: '@', tail: 'abc' })
+    const all = presetMentions({ chars: { mention: { all: true } } }).rules ?? []
+    expect(all.find(rule => rule.type === 'prefix' && rule.prefix === '@' && rule.tail === true)).toBeDefined()
+  })
+
   it('colors keyboard shortcuts with padded keycaps', async () => {
     const result = await buildFont(resolveConfig({
       base: proportionalFont,
