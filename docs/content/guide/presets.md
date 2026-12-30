@@ -8,7 +8,7 @@ Each preset package exports one `preset*` factory that returns a `Preset` object
 
 | Preset | Export | Matches |
 | --- | --- | --- |
-| Template vars | `presetTemplateVars` | `{{ var }}`, `{order_id}`, `%s`, `$ENV`, `${VAR}`, `@handle` |
+| Templates | `presetTemplates` | `{{ var }}`, `{order_id}`, `%s`, `$ENV`, `${VAR}` |
 | Markdown | `presetMarkdown` | headings, block quotes, list markers, inline code, links, bold spans |
 | Number groups | `presetNumberGroups` | long digit runs grouped visually without changing `textarea.value` |
 | Secret guard | `presetSecretGuard` | API keys, tokens, bearer headers and cloud access keys |
@@ -30,17 +30,17 @@ Most preset sections below have a live playground: edit that preset's options JS
 
 Rules accept `feature` (default `calt`) and `priority`. A preset's `feature` option applies to its rules; a rule-level `feature` overrides it. `presetFigures` sets standard per-rule tags (`onum`, `sups`, `subs`) instead of a preset-wide tag. See [Feature switches](#feature-switches).
 
-## Template vars
+## Templates
 
-::preset-playground{preset="template-vars"}
+::preset-playground{preset="templates"}
 ::
 
-Colors brace spans, printf tokens, environment variables and mentions.
+Colors template interpolation spans, printf tokens and environment variables.
 
-::preset-api{preset="template-vars"}
+::preset-api{preset="templates"}
 ::
 
-`presetTemplateVars` also matches `@handle` by default. Both it and `presetMentions` use the `@` prefix, so pass `presetTemplateVars({ mention: false })` when combining them. This keeps scoped handles like `@unofont/vite` highlighted through their full path.
+`presetTemplates` owns template interpolation and printf tokens only; `@handle` is owned by `presetMentions`. Brace spans accept `charset` (default `U+0020-007E`) for non-ASCII text, and `colors` / `features` group its styling and syntax switches.
 
 ## Markdown
 

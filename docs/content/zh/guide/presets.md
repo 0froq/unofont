@@ -8,7 +8,7 @@ order: 20
 
 | 预设 | 导出 | 匹配内容 |
 | --- | --- | --- |
-| 模板变量 | `presetTemplateVars` | `{{ var }}`、`{order_id}`、`%s`、`$ENV`、`${VAR}`、`@handle` |
+| 模板变量 | `presetTemplates` | `{{ var }}`、`{order_id}`、`%s`、`$ENV`、`${VAR}` |
 | Markdown | `presetMarkdown` | 标题、引用、列表标记、行内代码、链接、粗体片段 |
 | 数字分组 | `presetNumberGroups` | 长数字串在视觉上分组，不改变 `textarea.value` |
 | 密钥防护 | `presetSecretGuard` | API key、token、bearer 头和云访问密钥 |
@@ -30,17 +30,17 @@ order: 20
 
 规则接受 `feature`（默认 `calt`）和 `priority`。预设的 `feature` 选项作用于它的规则；规则级的 `feature` 会覆盖它。`presetFigures` 设置的是每条规则各自的标准标签（`onum`、`sups`、`subs`），而不是整个预设共享一个标签。见[特性开关](#特性标签)。
 
-## 模板变量
+## 模板
 
-::preset-playground{preset="template-vars"}
+::preset-playground{preset="templates"}
 ::
 
-给大括号片段、printf token、环境变量和提及上色。
+给模板插值片段、printf token 和环境变量上色。
 
-::preset-api{preset="template-vars"}
+::preset-api{preset="templates"}
 ::
 
-`presetTemplateVars` 默认也会匹配 `@handle`。它和 `presetMentions` 都使用 `@` 前缀，因此一起使用时应传入 `presetTemplateVars({ mention: false })`。这样像 `@unofont/vite` 这样的带路径名称仍会整段高亮。
+`presetTemplates` 只负责模板插值和 printf token；`@handle` 归 `presetMentions`。大括号 span 接受 `charset`（默认 `U+0020-007E`）以支持非 ASCII 文本，`colors` / `features` 分组控制样式和语法开关。
 
 ## Markdown
 

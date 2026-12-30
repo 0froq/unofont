@@ -34,7 +34,7 @@ node packages-engine/cli/dist/index.mjs watch -c docs/unofont.config.ts -o /tmp/
 
 ## Presets
 
-`@unofont/preset-template-vars`, `@unofont/preset-markdown`, `@unofont/preset-number-groups`, `@unofont/preset-secret-guard`, `@unofont/preset-writing-lint`, `@unofont/preset-url-focus`, `@unofont/preset-brand-casing`, `@unofont/preset-log-colors`, `@unofont/preset-cliche-underline`, `@unofont/preset-typo-fix`, `@unofont/preset-mentions`, `@unofont/preset-hex`, `@unofont/preset-shortcuts`, `@unofont/preset-search-operators`, `@unofont/preset-versions`, `@unofont/preset-metrics`.
+`@unofont/preset-templates`, `@unofont/preset-markdown`, `@unofont/preset-number-groups`, `@unofont/preset-secret-guard`, `@unofont/preset-writing-lint`, `@unofont/preset-url-focus`, `@unofont/preset-brand-casing`, `@unofont/preset-log-colors`, `@unofont/preset-cliche-underline`, `@unofont/preset-typo-fix`, `@unofont/preset-mentions`, `@unofont/preset-hex`, `@unofont/preset-shortcuts`, `@unofont/preset-search-operators`, `@unofont/preset-versions`, `@unofont/preset-metrics`.
 
 Rules support literal `word` sequences with optional `replace`, `style` (`color`, `underline: 'straight' | 'wavy' | { style, color }`, and `weight` from a variable base's `wght` axis), `boundary`, and `priority`. Presets and rules accept an optional `feature` (`calt` or `ss01`-`ss20`) for CSS feature toggles. Color tokens accept a light/dark pair; the font writes CPAL v1 light/dark palettes switchable with `font-palette: light | dark`. `presetTypoFix` emits ligature rules backed by composite glyphs for variable-length visual corrections such as `adress` -> `address`.
 

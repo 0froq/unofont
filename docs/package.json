@@ -27,7 +27,7 @@
     "@unofont/preset-markdown": "workspace:*",
     "@unofont/preset-number-groups": "workspace:*",
     "@unofont/preset-secret-guard": "workspace:*",
-    "@unofont/preset-template-vars": "workspace:*",
+    "@unofont/preset-templates": "workspace:*",
     "@unofont/preset-url-focus": "workspace:*",
     "@unofont/preset-writing-lint": "workspace:*",
     "@unofont/vite": "workspace:*",

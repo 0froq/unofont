@@ -10,8 +10,8 @@ export interface PresetPlaygroundDef {
 }
 
 export const presetPlaygrounds: Record<string, PresetPlaygroundDef> = {
-  'template-vars': {
-    factory: 'presetTemplateVars',
+  'templates': {
+    factory: 'presetTemplates',
     base: 'geist',
     options: {},
     text: 'Hi {{ user.name }}, deploy $APP_ENV with ${DATABASE_URL} using %s and %d.',

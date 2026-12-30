@@ -1,69 +1,27 @@
 {
-  "template-vars": {
-    "factory": "presetTemplateVars",
+  "templates": {
+    "factory": "presetTemplates",
     "options": [
       {
-        "name": "doubleBrace",
-        "type": "boolean",
+        "name": "colors",
+        "type": "PresetTemplatesColors",
         "optional": true,
-        "default": "true",
-        "description": "`{{ name }}` spans."
+        "default": "none",
+        "description": "Per-role colors. Explicit colors override theme-derived colors."
       },
       {
-        "name": "dollarBrace",
-        "type": "boolean",
+        "name": "features",
+        "type": "PresetTemplatesFeatures",
         "optional": true,
-        "default": "true",
-        "description": "`${name}` spans."
+        "default": "all enabled",
+        "description": "Syntax feature switches."
       },
       {
-        "name": "brace",
-        "type": "boolean",
+        "name": "charset",
+        "type": "CharsetInput",
         "optional": true,
-        "default": "true",
-        "description": "`{name}` spans."
-      },
-      {
-        "name": "printf",
-        "type": "boolean",
-        "optional": true,
-        "default": "true",
-        "description": "printf tokens `%s`, `%d`, `%f`, `%i`, `%o`, `%j`."
-      },
-      {
-        "name": "dollar",
-        "type": "boolean",
-        "optional": true,
-        "default": "true",
-        "description": "`$NAME` environment variables."
-      },
-      {
-        "name": "mention",
-        "type": "boolean",
-        "optional": true,
-        "default": "true",
-        "description": "Match `@handle` mentions. Set `false` when using `presetMentions` so the dedicated mention preset owns the `@` prefix."
-      },
-      {
-        "name": "color",
-        "type": "ColorValue",
-        "optional": true,
-        "default": "'templateVar'",
-        "description": "Interior and token color."
-      },
-      {
-        "name": "delimiterColor",
-        "type": "ColorValue",
-        "optional": true,
-        "default": "'templateDelimiter'",
-        "description": "Delimiter color."
-      },
-      {
-        "name": "content",
-        "type": "string",
-        "optional": true,
-        "default": "printable ASCII",
-        "description": "Characters allowed inside brace spans."
+        "default": "none",
+        "description": "Characters allowed inside brace spans. Default: U+0020-007E."
       }
     ]
   },
@@ -86,7 +44,7 @@
       },
       {
         "name": "charset",
-        "type": "MarkdownCharsetInput",
+        "type": "CharsetInput",
         "optional": true,
         "default": "none",
         "description": "Characters allowed inside Markdown spans and heading lines. Default: U+0020-007E."

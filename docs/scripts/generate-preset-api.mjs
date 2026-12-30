@@ -9,7 +9,7 @@ const packagesDir = resolve(root, 'packages-presets')
 const outFile = resolve(root, 'docs/app/utils/preset-api.generated.json')
 
 const ORDER = [
-  'template-vars',
+  'templates',
   'markdown',
   'number-groups',
   'secret-guard',
