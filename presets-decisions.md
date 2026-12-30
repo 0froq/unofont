@@ -75,3 +75,14 @@ status: settled
 edges: raised-by->S4
 evidence: removing `content` and using all mapped glyphs made Geist Markdown compile about 10k new glyphs and slowed docs build; core SpanRule.content and PrefixRule.tail currently accept literal character strings, and core now allows `tail: true` for all mapped glyphs except line breaks; earlier D1 excluded automatic template/source scanning.
 decision: Expose `presetMarkdown.charset`: literal string, `{ chars?, ranges?, all? }`; ranges use U+XXXX or U+XXXX-U+YYYY. Default is `U+0020-007E` (small default). `all: true` opts into every mapped glyph. The resolved set applies to Markdown span content and heading line tail. Explicit chars/ranges can carry CJK or actual app-used characters; automatic source scanning remains out of scope.
+
+## T1  What should presetTemplates v1 options be?
+status: settled
+edges: raised-by->S5
+evidence: current presetTemplateVars exposes flat doubleBrace, dollarBrace, brace, printf, dollar, mention, color, delimiterColor, content, feature and priority; mention overlaps presetMentions and should be removed; span content defaults to printable ASCII and needs the new charset convention.
+decision: Rename the package/export to `presetTemplates` and use grouped options: `colors: { variable, delimiter }`, `features: { doubleBrace, dollarBrace, brace, printf, dollar }`, `charset` using the shared CharsetInput convention (default U+0020-007E), plus `feature`/`priority`. Remove `mention` and `content`; keep the printf token list fixed.
+
+## T2  What should template sample/example rendering do?
+status: open
+edges: raised-by->T1
+evidence: user proposed rendering a sample instance for template placeholders such as time placeholders above or in some display form; current preset only styles literal template syntax; no sample-value or date/time resolution exists in core or preset.

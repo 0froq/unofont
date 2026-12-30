@@ -31,8 +31,8 @@
       "@unofont/preset-number-groups": [
         "packages-presets/preset-number-groups/src/index.ts"
       ],
-      "@unofont/preset-template-vars": [
-        "packages-presets/preset-template-vars/src/index.ts"
+      "@unofont/preset-templates": [
+        "packages-presets/preset-templates/src/index.ts"
       ],
       "@unofont/preset-writing-lint": [
         "packages-presets/preset-writing-lint/src/index.ts"

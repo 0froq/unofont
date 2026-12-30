@@ -1,5 +1,5 @@
 {
-  "name": "@unofont/preset-template-vars",
+  "name": "@unofont/preset-templates",
   "version": "0.0.1",
   "type": "module",
   "description": "Template placeholder preset for unofont",
@@ -23,7 +23,7 @@
   "repository": {
     "type": "git",
     "url": "git+https://github.com/0froq/unofont.git",
-    "directory": "packages-presets/preset-template-vars"
+    "directory": "packages-presets/preset-templates"
   },
   "bugs": "https://github.com/0froq/unofont/issues"
 }

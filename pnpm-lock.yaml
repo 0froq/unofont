@@ -254,9 +254,9 @@ importers:
       '@unofont/preset-secret-guard':
         specifier: workspace:*
         version: link:../packages-presets/preset-secret-guard
-      '@unofont/preset-template-vars':
+      '@unofont/preset-templates':
         specifier: workspace:*
-        version: link:../packages-presets/preset-template-vars
+        version: link:../packages-presets/preset-templates
       '@unofont/preset-url-focus':
         specifier: workspace:*
         version: link:../packages-presets/preset-url-focus
@@ -416,7 +416,7 @@ importers:
         specifier: workspace:*
         version: link:../../packages-engine/core
 
-  packages-presets/preset-template-vars:
+  packages-presets/preset-templates:
     dependencies:
       '@unofont/core':
         specifier: workspace:*
@@ -487,9 +487,9 @@ importers:
       '@unofont/preset-shortcuts':
         specifier: workspace:*
         version: link:../preset-shortcuts
-      '@unofont/preset-template-vars':
+      '@unofont/preset-templates':
         specifier: workspace:*
-        version: link:../preset-template-vars
+        version: link:../preset-templates
       '@unofont/preset-typo-fix':
         specifier: workspace:*
         version: link:../preset-typo-fix

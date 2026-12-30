@@ -9,7 +9,7 @@ import type { PrefixRule, Preset, SpanRule, WordRule } from '../packages-engine/
 import { presetMarkdown } from '../packages-presets/preset-markdown/src/index'
 import { presetNumberGroups } from '../packages-presets/preset-number-groups/src/index'
 import { presetSecretGuard } from '../packages-presets/preset-secret-guard/src/index'
-import { presetTemplateVars } from '../packages-presets/preset-template-vars/src/index'
+import { presetTemplates } from '../packages-presets/preset-templates/src/index'
 import { presetUrlFocus } from '../packages-presets/preset-url-focus/src/index'
 import { presetWritingLint } from '../packages-presets/preset-writing-lint/src/index'
 
@@ -41,14 +41,14 @@ function shape(path: string, text: string): G[] {
 const styled = (g: G) => g.name.startsWith('u.')
 const flags = (gs: G[]) => gs.map(g => (styled(g) ? '1' : '0')).join('')
 
-const all = () => font('all', [presetTemplateVars(), presetMarkdown(), presetNumberGroups(), presetSecretGuard(), presetWritingLint(), presetUrlFocus()])
+const all = () => font('all', [presetTemplates(), presetMarkdown(), presetNumberGroups(), presetSecretGuard(), presetWritingLint(), presetUrlFocus()])
 
 describe('preset rule generation', () => {
-  it('template-vars emits spans, printf words and prefix rules', () => {
-    const rules = presetTemplateVars().rules ?? []
+  it('templates emits spans, printf words and prefix rules', () => {
+    const rules = presetTemplates().rules ?? []
     expect(rules.filter(r => r.type === 'span').map(r => (r as SpanRule).start)).toEqual(['{{', '${', '{'])
     expect(rules.filter(r => r.type === 'word').map(r => (r as WordRule).pattern)).toEqual(['%s', '%d', '%f', '%i', '%o', '%j', '%x', '%c'])
-    expect(rules.filter(r => r.type === 'prefix').map(r => (r as PrefixRule).prefix)).toEqual(['$', '@'])
+    expect(rules.filter(r => r.type === 'prefix').map(r => (r as PrefixRule).prefix)).toEqual(['$'])
   })
 
   it('markdown styles headings with line-start prefixes and adds code, strong and link spans', () => {
@@ -107,10 +107,10 @@ describe('preset rule generation', () => {
 })
 
 describe('preset shaping', () => {
-  it('template-vars colors whole spans, printf tokens, $VAR and @mentions', async () => {
-    const f = await font('tv', [presetTemplateVars()])
+  it('templates colors whole spans, printf tokens and $VAR without @mentions', async () => {
+    const f = await font('tv', [presetTemplates()])
     expect(flags(shape(f, '{{user.name}}'))).toBe('1'.repeat('{{user.name}}'.length))
-    expect(flags(shape(f, '{name} %s $HOME @bob'))).toBe('11111101101111101111')
+    expect(flags(shape(f, '{name} %s $HOME @bob'))).toBe('11111101101111100000')
     expect(flags(shape(f, 'a{b}c'))).toBe('01110')
     expect(flags(shape(f, 'mail@bob'))).toBe('00000000')
   })
